@@ -9,8 +9,8 @@
    "characters": {
     "total": 77,
     "game_db": 75,
-    "unverified": 1,
-    "publisher": 1
+    "unverified": 0,
+    "publisher": 2
    },
    "skills": {
     "total": 507,
@@ -77,10 +77,10 @@
    "en": "Dreambound Wanderer",
    "game_id": null,
    "source": "publisher",
-   "status": "unofficial",
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
-   "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"
+   "status": "verified",
+   "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Star Crown form \"Dreambound Wanderer\" of Huaxinfeng",
+   "unofficial": false
   },
   "传承之龙": {
    "en": "Legendary Dragon",
@@ -179,11 +179,13 @@
    }
   },
   "司正天座": {
-   "en": null,
+   "en": "Celestial Arbiter",
    "game_id": null,
-   "source": null,
-   "status": "unverified",
-   "note": "not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
+   "source": "publisher",
+   "status": "verified",
+   "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697654062728874327",
+   "note": "Patch Notes of November 2 (2026): New Light SP Guardian Blackguard, the Celestial Arbiter · Lumina; the October 15 preview called it \"Astral Arbiter\"",
+   "unofficial": false
   },
   "唤霜海灵": {
    "en": "Marine Rime",
@@ -7275,11 +7277,11 @@
    "en": "Daybreak",
    "game_id": null,
    "source": "publisher",
-   "status": "unofficial",
+   "status": "verified",
    "in_wiki_gear": false,
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
-   "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"
+   "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Dreambound Wanderer's exclusive equipment",
+   "unofficial": false
   },
   "指路吊坠": {
    "en": "Spiral Guide",
@@ -9691,10 +9693,10 @@
    "en": "Dew Turns to Frost",
    "game_id": null,
    "source": "publisher",
-   "status": "unofficial",
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
-   "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"
+   "status": "verified",
+   "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Dreambound Wanderer's exclusive relic",
+   "unofficial": false
   },
   "神龙之吟": {
    "en": "Song of the Divine Dragon",

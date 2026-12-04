@@ -33,8 +33,10 @@ class TestUpdateDiff(unittest.TestCase):
         after["records"]["char-new"] = {"kind": "character", "label": "New Hero (新黑卫)", "revid": 1, "fields": {}}
         after["names"]["characters"]["新黑卫"] = None
         after["names"]["gear"]["新装备"] = "New Gear"
-        tier = next(iter(after["tiers"]))
-        after["tiers"][tier] = "T9"
+        tier, renamed = sorted(after["tiers"])[:2]
+        label = after["tiers"][tier][0]
+        after["tiers"][tier][1] = "T9"
+        after["tiers"][renamed][0] = "New English Name (%s)" % renamed  # a new name alone is no tier change
         d = update.diff(self.before, after)
         self.assertEqual([r["label"] for r in d["added"]], ["New Hero (新黑卫)"])
         self.assertEqual([r["label"] for r in d["removed"]], [self.before["records"][gone]["label"]])
@@ -43,7 +45,7 @@ class TestUpdateDiff(unittest.TestCase):
         self.assertEqual([r["label"] for r in d["revised"]], [self.before["records"][bumped]["label"]])
         self.assertEqual(d["new_unpaired"], [("characters", "新黑卫")])
         self.assertEqual(d["new_names"], [("gear", "新装备", "New Gear")])
-        self.assertEqual(d["tiers"], [(tier, self.before["tiers"][tier], "T9")])
+        self.assertEqual(d["tiers"], [(label, self.before["tiers"][tier][1], "T9")])
         text = update.changelog_entry(d, self.before, {"某名": 2})
         for s in ("### Added", "New Hero (新黑卫)", "### Changed", "builds (revid", "### Removed",
                   "### PvE tier list", "→ T9", "新黑卫 (characters)", "某名"):

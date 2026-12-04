@@ -2,16 +2,19 @@
 
 Reads the unlinked names from data/zh (characters/*.json), asks the wiki
   1. action=query&titles=…&redirects=1   (50 titles per request)
-  2. list=search for every name still missing
+  2. list=search for names still missing that were not searched before (earlier search
+     answers are kept; --research searches every missing name again)
 and stores the answers in data/raw/missing_lookup.json. Pages found in step 1
 (exact title or redirect) are downloaded like step 1b — wikitext into
 data/raw/extra_items/, SMW into data/raw/smw/extra_items/ — and recorded in
 manifest.json. Search hits are only candidates: they are stored, not downloaded.
 
-Usage:  python scraper/resolve_missing.py      (from the yog-guide folder)
+Usage:  python scraper/resolve_missing.py [--research]     (from the yog-guide folder)
+HTTP 567 (wiki rate limit) stops the run at once with exit code 3.
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import sys
@@ -36,7 +39,7 @@ def unlinked_names() -> dict[str, list[str]]:
     """{lookup name: [where it is used]}"""
     out: dict[str, list[str]] = {}
     for f in sorted(glob.glob(str(ZH / "characters" / "*.json"))):
-        c = json.load(open(f, encoding="utf-8"))
+        c = json.loads(Path(f).read_text(encoding="utf-8"))
         for b in c.get("builds") or []:
             for name, gid in b["item_ids"].items():
                 if gid is None:
@@ -91,20 +94,39 @@ def search(api: fetch.Api, name: str) -> list[dict]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--research", action="store_true", help="search every missing name again")
+    args = ap.parse_args()
+    api = fetch.Api()
+    try:
+        return lookup(api, args.research)
+    except fetch.WikiRateLimited:
+        fetch.log(f"STOPPED: {fetch.RATE_LIMIT_MSG} ({api.requests} requests this run)")
+        return fetch.RATE_LIMITED
+
+
+def lookup(api: fetch.Api, research: bool = False) -> int:
     names_where = unlinked_names()
     names = sorted(names_where)
     fetch.log(f"{len(names)} names to look up")
-    api = fetch.Api()
+    prev = json.loads(OUT.read_text(encoding="utf-8")).get("names", {}) if OUT.exists() else {}
     q = query_titles(api, names)
     result = {}
+    reused = 0
     for n in names:
         rec = {"used_in": names_where[n], "query": q.get(n), "search": None, "searched_at": None}
         if not (rec["query"] and rec["query"]["found"]):
-            rec["search"] = search(api, n)
-            rec["searched_at"] = fetch.now_iso()
+            old = prev.get(n) or {}
+            if not research and old.get("searched_at"):
+                rec["search"], rec["searched_at"] = old.get("search"), old["searched_at"]
+                reused += 1
+            else:
+                rec["search"] = search(api, n)
+                rec["searched_at"] = fetch.now_iso()
         result[n] = rec
     found = sorted({r["query"]["title"] for r in result.values() if r["query"] and r["query"]["found"]})
-    fetch.log(f"found by title/redirect: {len(found)}; searching done for {sum(1 for r in result.values() if r['search'] is not None)}")
+    fetch.log(f"found by title/redirect: {len(found)}; searched {sum(1 for r in result.values() if r['search'] is not None) - reused}, "
+              f"earlier search answers kept for {reused}")
 
     man = fetch.load_manifest()
     if found:
@@ -114,7 +136,8 @@ def main() -> int:
     fetch.write_json(OUT, {
         "generated_at": fetch.now_iso(),
         "api": fetch.API,
-        "method": "action=query&titles=…&redirects=1&prop=info|categories (batches of 50), then list=search (srnamespace=0) for names not found",
+        "method": "action=query&titles=…&redirects=1&prop=info|categories (batches of 50), then list=search (srnamespace=0) "
+                  "for names not found and not searched before (searched_at = when the answer was fetched)",
         "license": "CC BY-NC-SA 4.0, source: BWIKI bookofyog",
         "requests": api.requests,
         "names": result,

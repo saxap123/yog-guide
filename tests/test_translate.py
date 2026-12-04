@@ -134,9 +134,14 @@ class TestNamesGlossary(unittest.TestCase):
                         self.assertTrue(e.get("text_id"), (cat, zh))
                     if e["source"] == "publisher":
                         self.assertTrue(e.get("source_url"), (cat, zh))
+                        if not e.get("unofficial"):
+                            # official only with the specific announcement, not a news list
+                            self.assertIn("/announcements/detail/", e["source_url"], (cat, zh))
                 else:
                     self.assertEqual(e.get("status"), "unverified", (cat, zh))
-        self.assertIsNone(NAMES["characters"]["司正天座"]["en"])
+        # newer than the game snapshot: English from its release announcement, never invented
+        e = NAMES["characters"]["司正天座"]
+        self.assertEqual((e["source"], e.get("game_id"), e.get("unofficial")), ("publisher", None, False))
         self.assertEqual(NAMES["characters"]["璨然银龙"]["game_name"], "燦然银龙")
 
     def test_glossary_used_and_sourced(self):

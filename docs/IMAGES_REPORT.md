@@ -19,7 +19,7 @@ Quality frames: `01.title/ui_common_物品品质底板.png` (plate) + `ui_common
 
 | record | game id | icon name | why |
 |---|---|---|---|
-| — (司正天座) | — | — | no game id in data/names.json (name not in the game files) |
+| Celestial Arbiter (司正天座) | — | — | no game id in data/names.json (name not in the game files) |
 | Dreambound Wanderer (云梦归人) | — | — | no game id in data/names.json (name not in the game files) |
 
 ## Without an image: gear (10)

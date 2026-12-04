@@ -35,6 +35,7 @@ const key = (s: Shot) => `${s.guide}/${s.file}`;
 
 async function get(url: string): Promise<Response> {
   const r = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (r.status === 567) throw new Error("wiki rate limit (HTTP 567), try later");
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
   return r;
 }

@@ -10,14 +10,14 @@ Names come from the game tables and dictionary when available. `translate/manual
 
 | category | names | from the game | publisher | translated | empty (unverified) |
 |---|---|---|---|---|---|
-| characters | 77 | 75 (97.4%) | 1 | 0 | 1 (1.3%) |
+| characters | 77 | 75 (97.4%) | 2 | 0 | 0 (0.0%) |
 | skills | 507 | 483 (95.3%) | 0 | 7 | 17 (3.4%) |
 | items (gear) | 355 | 339 (95.5%) | 1 | 1 | 14 (3.9%) |
 | relics | 60 | 57 (95.0%) | 1 | 0 | 2 (3.3%) |
 | runes | 30 | 27 (90.0%) | 0 | 0 | 3 (10.0%) |
 | 黑石 (black stones) | 18 | 18 (100.0%) | 0 | 0 | 0 (0.0%) |
 | 阵线 (factions) | 45 | 45 (100.0%) | 0 | 0 | 0 (0.0%) |
-| **all** | 1092 | 1044 (95.6%) | 3 | 8 | 37 (3.4%) |
+| **all** | 1092 | 1044 (95.6%) | 4 | 8 | 36 (3.3%) |
 
 Aliases: 璨然银龙 = 燦然银龙 (game spelling).
 
@@ -25,7 +25,6 @@ Aliases: 璨然银龙 = 燦然银龙 (game spelling).
 
 | category | name | why | possible match (unverified) | bare dictionary entry (not used) |
 |---|---|---|---|---|
-| characters | 司正天座 | not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日) | — | — |
 | skills | 灿若自日 | no skill of this name in tpl_heroSkill / tpl_passive_skill | 灿若白日 | — |
 | skills | 普通攻击 | no skill of this name in tpl_heroSkill / tpl_passive_skill | — | Normal Attack (58656) |
 | skills | 刽子手 | no skill of this name in tpl_heroSkill / tpl_passive_skill | — | Coup De Grace (2243) |
@@ -94,18 +93,18 @@ Unverified terms: 冰霜传统 (probably a typo on the wiki; not corrected, poss
 | source | strings | share |
 |---|---|---|
 | official English text of the game (values filled from the wiki, numbers checked) | 1777 | 7.8% |
-| names.json (official names) | 3710 | 16.3% |
+| names.json (official names) | 3714 | 16.3% |
 | glossary.json (terms, stat lines) | 14937 | 65.7% |
 | mechanical (dates, scaling parts) | 398 | 1.7% |
 | our translation of the wiki text | 1529 | 6.7% |
 | lore — kept in Chinese, not translated | 214 | 0.9% |
-| empty (`null`, listed in `i18n.missing`) | 187 | 0.8% |
+| empty (`null`, listed in `i18n.missing`) | 183 | 0.8% |
 
 English strings that still contain a Chinese name: 0.
 
-Unofficial names (step 4): names that have no official English and used to stay in Chinese inside English strings are translated by meaning in `translate/manual/unofficial_names.json` (people and places romanized, wiki typos translated as written) and listed per record in `i18n.unofficial_names`: 126 replacements of 56 distinct names in 95 strings.
+Unofficial names (step 4): names that have no official English and used to stay in Chinese inside English strings are translated by meaning in `translate/manual/unofficial_names.json` (people and places romanized, wiki typos translated as written) and listed per record in `i18n.unofficial_names`: 119 replacements of 54 distinct names in 90 strings.
 
-Empty strings by reason: names.json/skills 77, not translatable (see translate/manual/texts) 67, names.json/gear 24, names.json/runes 9, names.json/relics 4, names.json/characters 4, glossary 2.
+Empty strings by reason: names.json/skills 77, not translatable (see translate/manual/texts) 67, names.json/gear 24, names.json/runes 9, names.json/relics 4, glossary 2.
 
 ## Items that exist only in the game
 
@@ -115,7 +114,7 @@ items with source game_db are named in wiki builds but have no wiki page; data f
 
 ## Number check (`translate/check_numbers.py`, also `tests/test_translate.py`)
 
-String pairs compared: 23983. Number/percent mismatches zh ↔ en: **0**. (English `null` is not compared: 199.)
+String pairs compared: 23987. Number/percent mismatches zh ↔ en: **0**. (English `null` is not compared: 195.)
 
 ### Wiki vs game: texts of the same skill/effect that differ
 
@@ -248,11 +247,9 @@ Per record in `i18n.missing`. Summary by field:
 | builds | names.json/gear | 14 |
 | name | names.json/gear | 10 |
 | runes | names.json/runes | 9 |
-| character | names.json/characters | 3 |
 | relics | names.json/relics | 2 |
 | obtain | glossary | 2 |
 | name | names.json/relics | 2 |
-| name | names.json/characters | 1 |
 | exclusive | not translatable (see translate/manual/texts) | 1 |
 
 ## Examples for review

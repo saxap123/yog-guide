@@ -950,7 +950,7 @@
    }
   },
   {
-   "character": null,
+   "character": "Celestial Arbiter",
    "character_id": "char-2450",
    "mode": "PVE",
    "tier": "not_ranked",
@@ -962,15 +962,11 @@
    "character_zh": "司正天座",
    "i18n": {
     "name_zh": "司正天座",
-    "sources": {},
+    "sources": {
+     "names": 1
+    },
     "text_sources": null,
-    "missing": [
-     {
-      "path": "character",
-      "zh": "司正天座",
-      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
-     }
-    ],
+    "missing": null,
     "untranslated_lore": null
    }
   },
@@ -1898,7 +1894,7 @@
    }
   },
   {
-   "character": null,
+   "character": "Celestial Arbiter",
    "character_id": "char-2450",
    "mode": "PVP",
    "tier": "T1",
@@ -1911,6 +1907,7 @@
    "i18n": {
     "name_zh": "司正天座",
     "sources": {
+     "names": 1,
      "translated": 1
     },
     "text_sources": {
@@ -1918,13 +1915,7 @@
       "source": "translated"
      }
     },
-    "missing": [
-     {
-      "path": "character",
-      "zh": "司正天座",
-      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
-     }
-    ],
+    "missing": null,
     "untranslated_lore": null
    }
   },

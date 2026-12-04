@@ -2896,9 +2896,9 @@
     },
     "pages/首页": {
       "title": "首页",
-      "revid": 9310,
+      "revid": 9348,
       "file": "pages/首页.json",
-      "fetched_at": "2026-11-28T07:24:04+00:00"
+      "fetched_at": "2026-12-04T11:30:15+00:00"
     },
     "black_stones/黑石": {
       "title": "黑石",
@@ -2920,9 +2920,9 @@
     },
     "rendered/首页": {
       "title": "首页",
-      "revid": 9310,
+      "revid": 9348,
       "file": "rendered/首页.json",
-      "fetched_at": "2026-11-28T07:24:31+00:00"
+      "fetched_at": "2026-12-04T11:30:27+00:00"
     },
     "extra_items/扩散魔链": {
       "title": "扩散魔链",
@@ -2974,15 +2974,15 @@
     },
     "templates/模板:队友推荐": {
       "title": "模板:队友推荐",
-      "revid": 9268,
+      "revid": 9354,
       "file": "templates/模板_队友推荐.json",
-      "fetched_at": "2026-11-28T07:24:11+00:00"
+      "fetched_at": "2026-12-04T11:30:23+00:00"
     },
     "templates/模板:附魔推荐": {
       "title": "模板:附魔推荐",
-      "revid": 9267,
+      "revid": 9353,
       "file": "templates/模板_附魔推荐.json",
-      "fetched_at": "2026-11-28T07:24:11+00:00"
+      "fetched_at": "2026-12-04T11:30:23+00:00"
     },
     "extra_items/蔷薇之心": {
       "title": "蔷薇之心",
@@ -2991,8 +2991,13 @@
       "fetched_at": "2026-11-28T07:32:43+00:00"
     }
   },
-  "failed": {},
-  "run_started": "2026-11-28T07:23:16+00:00",
+  "failed": {
+    "characters/云梦归人": {
+      "reason": "gave up after 5 retries: 567 Server Error: Unknown Status for url: https://wiki.biligame.com/bookofyog/api.php?action=query&titles=%E4%BA%91%E6%A2%A6%E5%BD%92%E4%BA%BA&prop=revisions&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5",
+      "at": "2026-12-04T11:28:36+00:00"
+    }
+  },
+  "run_started": "2026-12-04T11:27:26+00:00",
   "category_non_articles": {
     "Category:黑卫": [],
     "Category:装备": [],
@@ -3000,7 +3005,7 @@
     "Category:符文": [],
     "Category:阵线": []
   },
-  "run_finished": "2026-11-28T07:24:31+00:00",
+  "run_finished": "2026-12-04T11:30:27+00:00",
   "api_requests_last_run": 34,
   "smw": {
     "smw/characters/不熄曜日": {

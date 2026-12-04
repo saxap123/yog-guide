@@ -43,7 +43,9 @@ yog-guide/
     write_report.py   -> data/en/REPORT.md
     unofficial.py     step 4: names left in Chinese -> manual/unofficial_names.json (called by build_en.py)
   tests/
-    test_retry.py     retry/backoff unit tests (no network)
+    test_retry.py     retry/backoff unit tests, HTTP 567 stop (no network)
+    test_fetch_budget.py  request budget of a no-change run, batched revids, lookup reuse,
+                      update stop on 567, changelog vs last commit (fake wiki, no network)
     test_parse.py     schema validation of data/zh, links, SMW cross-check, manual page checks
     test_translate.py data/en vs data/zh (numbers, structure), names/glossary, game-only gear, .gitignore
   data/raw/
@@ -91,11 +93,18 @@ python -m unittest discover -s tests -v
 
 - Timeout 30 s, up to 5 retries with 2/4/8/16/32 s backoff (network errors,
   HTTP 429/5xx, invalid JSON, API `maxlag`/`ratelimited`), 1–2 s random pause
-  between requests, descriptive User-Agent, `maxlag=5`. Wikitext is fetched 50
-  pages per request; SMW data one page per request (~450 requests, ~15 min).
+  between requests, descriptive User-Agent, `maxlag=5`. Wikitext (with the page's
+  transcluded templates) is fetched 50 pages per request; SMW data one page per request
+  (~450 requests, ~15 min for a full download).
+- **HTTP 567 = BWIKI rate limit**: the run stops at once, without retries (they only extend
+  the block), with "wiki rate limit (HTTP 567), try later" and exit code 3 (fetch.py and
+  resolve_missing.py). Pages fetched so far are kept. Wait (hours) before the next run.
+- Revids of all pages are checked in one pass, `prop=revisions` (ids only), 50 titles per
+  request; only pages with a new revid are downloaded. A no-change run is 16 requests
+  (5 category lists, ~10 revid batches, the rendered 首页); `tests/test_fetch_budget.py`
+  keeps it at 20 or less. The character pages' templates come from the stored pages.
 - Progress is saved after every page/batch. After an interruption just run it
-  again. Pages with an unchanged revid are skipped (a no-change run is ~21 requests).
-  `--force` re-downloads everything.
+  again. `--force` re-downloads everything.
 - SMW data is re-fetched only when the page revid changes. If a *template*
   changes, the wiki can re-store SMW values without a new page revid — use
   `--force` after template edits on the wiki. `rendered/首页` is fetched every run.
@@ -127,8 +136,10 @@ python -m unittest discover -s tests -v
   `unverified` (typos are never corrected or linked).
 - `builds[].tier_kind` = `level` (+ `level`, `levels`, `qualifier`) or `special`
   (+ `tier_note`, a short English explanation); `level_tier` keeps the label as written.
-- Step 2b (`python scraper/resolve_missing.py`, network, ~115 requests) refreshes
-  `data/raw/missing_lookup.json` and `extra_items/`; run `parse_zh/build.py` afterwards.
+- Step 2b (`python scraper/resolve_missing.py`, network) refreshes `data/raw/missing_lookup.json`
+  and `extra_items/`; run `parse_zh/build.py` afterwards. The title/redirect lookup runs every
+  time (50 names per request, ~3 requests); the full-text search runs only for names not searched
+  before (`--research` searches all ~110 again).
 - If `data/raw/game_db/08.database` (or `data/raw/GameDB/08.database`) exists, unlinked
   names are also looked up there; without it `game_id` is `null`. See `docs/GAMEDB.md`.
 
@@ -162,7 +173,10 @@ python -m unittest discover -s tests -v
   `game_id`, `text_id`. `translate/manual/names.json` supplies publisher names and translations
   when the snapshot has no match; translations, and publisher names without a link to the specific
   announcement (`"unofficial": true`), get `unofficial: true` in names.json and the "unofficial name" mark
-  on the site. Other names have `en: null`, `status: "unverified"` (+ `possible_match`,
+  on the site.
+  `translate/manual/aliases.json`: other English spellings from publisher announcements (e.g. a real
+  name spelled differently in patch notes); the record keeps the game's English, the site shows the
+  alias next to it with its source and finds the character by both. Other names have `en: null`, `status: "unverified"` (+ `possible_match`,
   never applied). Alias: 璨然银龙 is 燦然银龙 in the game. Black stones drop the game's
   `Gem·` prefix (kept in `en_game`); factions are the game's `X阵线` rows ("Resonance Front").
 - **Glossary** (`data/glossary.json`): stats, affixes, statuses, slots, qualities, elements,
@@ -279,9 +293,13 @@ python -m yog update --deploy   # the same, then publish web/dist to GitHub Page
 - New names without English (`en: null` in `data/names.json`) and Chinese names left inside English strings
   (missing from `translate/manual/unofficial_names.json`) are printed at the end.
 - `data/CHANGELOG.md` gets an entry per finished update: records added / changed (top-level fields) /
-  removed, PvE tier changes, records with only a new wiki revision. Until an update finishes, its starting
-  state is kept in `translate/work/update_baseline.json`, so a re-run after a fix still compares with the
-  last finished update.
+  removed, PvE tier changes (keyed by the Chinese name, so a new English name is no tier change), records
+  with only a new wiki revision. It compares with the last commit (`git archive HEAD` of data/en,
+  data/names.json, data/raw/manifest.json, data/CHANGELOG.md): re-runs before a commit replace their
+  entry, and pages fetched by an earlier run still count. A stopped update leaves
+  `translate/work/update_unfinished`, so the next run goes on even when the wiki has nothing new.
+  Without git: the state at the start (`translate/work/update_baseline.json`).
+- A fetch or lookup stopped by HTTP 567 stops the update: "wiki rate limit, try later".
 - Deploy: `npm run deploy` (in `web/`, `web/scripts/deploy.ts`) copies `web/dist`, including the generated
   image manifest, into a fresh one-commit
   branch `gh-pages` and force-pushes it to `origin`. It refuses a `dist/` built with `IMAGES=full`. There is

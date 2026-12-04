@@ -2,6 +2,15 @@
 
 What changed in `data/en` with each `python -m yog update` (newest first). Source: BWIKI 依盖之书, CC BY-NC-SA 4.0.
 
+## 2026-12-04 — update
+
+Compared with the data of 2026-12-04. Wiki pages with a new revision: 4.
+
+### Changed
+- character: Celestial Arbiter (司正天座) — blood_ranks, name, skills
+- gear: 清光昭雪 — skill
+- relic: 天律奥典 — character, skills
+
 ## 2026-11-28 — update
 
 Compared with the data of 2026-11-20. Wiki pages with a new revision: 18.

@@ -58,6 +58,25 @@ class RetryTest(unittest.TestCase):
         s = FakeSession(outcomes)
         return fetch.Api(session=s), s
 
+    def test_567_stops_at_once(self):
+        """HTTP 567 = BWIKI rate limit: no retry (it only extends the block), clear message."""
+        api, s = self.api([FakeResponse(567), FakeResponse(200, {"query": {}})])
+        with self.assertRaises(fetch.WikiRateLimited) as cm:
+            api.get(action="query")
+        self.assertEqual(len(s.calls), 1)
+        self.assertEqual(self.sleeps, [])
+        self.assertIn("wiki rate limit", str(cm.exception))
+        self.assertIn("try later", str(cm.exception))
+
+    def test_567_is_not_recorded_as_a_failed_page(self):
+        """download_group passes the rate limit up instead of marking the batch as failed."""
+        api, _ = self.api([FakeResponse(567)])
+        man = {"pages": {}, "failed": {}}
+        meta = {"页": {"title": "页", "pageid": 1, "ns": 0, "revid": 2, "missing": False}}
+        with mock.patch.object(fetch, "write_json"), self.assertRaises(fetch.WikiRateLimited):
+            fetch.download_group(api, man, "pages", ["页"], force=True, meta=meta)
+        self.assertEqual(man["failed"], {})
+
     def test_timeout_then_502_then_success(self):
         api, s = self.api([requests.Timeout("read timed out"), FakeResponse(502),
                            FakeResponse(200, {"query": {"x": 1}})])

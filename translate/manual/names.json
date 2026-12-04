@@ -1,7 +1,9 @@
 {
  "characters": {
-  "云梦归人": {"en": "Dreambound Wanderer", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"}
+  "云梦归人": {"en": "Dreambound Wanderer", "source": "publisher", "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Star Crown form \"Dreambound Wanderer\" of Huaxinfeng"},
+  "司正天座": {"en": "Celestial Arbiter", "source": "publisher", "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697654062728874327",
+   "note": "Patch Notes of November 2 (2026): New Light SP Guardian Blackguard, the Celestial Arbiter · Lumina; the October 15 preview called it \"Astral Arbiter\""}
  },
  "skills": {
   "抽刀断水": {"en": "Water-Cleaving Draw", "source": "translated"},
@@ -13,12 +15,12 @@
   "赤诚": {"en": "Sincerity", "source": "translated"}
  },
  "gear": {
-  "拂晓": {"en": "Daybreak", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"},
+  "拂晓": {"en": "Daybreak", "source": "publisher", "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Dreambound Wanderer's exclusive equipment"},
   "神圣智手": {"en": "Sacred Wisdom Gauntlets", "source": "translated"}
  },
  "relics": {
-  "白露为霜": {"en": "Dew Turns to Frost", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
-   "note": "spelling from publisher news; no specific announcement linked yet"}
+  "白露为霜": {"en": "Dew Turns to Frost", "source": "publisher", "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615",
+   "note": "Patch Notes of November 27 (2026): Dreambound Wanderer's exclusive relic"}
  }
 }

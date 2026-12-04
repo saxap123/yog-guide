@@ -1,6 +1,6 @@
 {
  "id": "char-2450",
- "name": null,
+ "name": "Celestial Arbiter",
  "page_title": "司正天座",
  "in_category_黑卫": true,
  "profile": {
@@ -171,7 +171,7 @@
    "cooldown_s": 0,
    "cooldown_raw": null,
    "cost": "0",
-   "description": "When a beam fired by [Bright as Sun and Moon] hits, 20% chance to apply 1 stack of Flare to the enemy. Flare bursts after 5 seconds or when the target dies, dealing Holy DMG equal to {48% + 8% × talent level} of Celestial Magistrate's Max HP to the target and nearby enemies.",
+   "description": "When a beam fired by [Bright as Sun and Moon] hits, 20% chance to apply 1 stack of Flare to the enemy. Flare bursts after 5 seconds or when the target dies, dealing Holy DMG equal to {48% + 8% × talent level} of Celestial Arbiter's Max HP to the target and nearby enemies.",
    "scaling": [],
    "name_zh": "天光乍破"
   },
@@ -182,7 +182,7 @@
    "cooldown_s": 0,
    "cooldown_raw": null,
    "cost": "0",
-   "description": "Celestial Magistrate's Tenacity +{6 + talent level}.",
+   "description": "Celestial Arbiter's Tenacity +{6 + talent level}.",
    "scaling": [],
    "name_zh": "赤诚"
   },
@@ -476,7 +476,7 @@
    },
    {
     "rank": 6,
-    "text": "All DMG dealt by [Celestial Magistrate] +10%"
+    "text": "All DMG dealt by [Celestial Arbiter] +10%"
    }
   ],
   "recommendation": null
@@ -720,7 +720,7 @@
    "game_db": 13,
    "glossary": 78,
    "lore": 1,
-   "names": 35,
+   "names": 36,
    "translated": 39
   },
   "text_sources": {
@@ -815,11 +815,6 @@
   },
   "missing": [
    {
-    "path": "name",
-    "zh": "司正天座",
-    "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
-   },
-   {
     "path": "profile.real_name",
     "zh": "露米娜",
     "reason": "not translatable (see translate/manual/texts)"
@@ -890,24 +885,9 @@
     "en": "Bright as Sun and Moon"
    },
    {
-    "path": "skills[5].description",
-    "zh": "司正天座",
-    "en": "Celestial Magistrate"
-   },
-   {
-    "path": "skills[6].description",
-    "zh": "司正天座",
-    "en": "Celestial Magistrate"
-   },
-   {
     "path": "blood_ranks.ranks[1].text",
     "zh": "昭如日月",
     "en": "Bright as Sun and Moon"
-   },
-   {
-    "path": "blood_ranks.ranks[5].text",
-    "zh": "司正天座",
-    "en": "Celestial Magistrate"
    },
    {
     "path": "divinity.levels[2].effect",

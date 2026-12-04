@@ -7,6 +7,14 @@ const SLOT_ORDER = [
   "Necklace", "Ring", "Earrings", "Emblem", "Card", "Relic",
 ];
 
+/** Other English spellings from publisher announcements (translate/manual/aliases.json). */
+function aliasHtml(c: Rec, path: string): string {
+  const xs: { en: string; label: string; source_url: string }[] = c.aliases?.[path] ?? [];
+  return xs
+    .map((x) => ` <span class="muted">· also</span> ${esc(x.en)} <span class="muted">(<a class="ext" href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.label)}</a>)</span>`)
+    .join("");
+}
+
 const isPvp = (b: Rec) => b.qualifier === "PVP" || /\bPVP\b/i.test(b.level_tier ?? "");
 
 // ---- main stat from skill scaling ---------------------------------------------------------
@@ -242,7 +250,7 @@ export function renderCard(app: HTMLElement, id: string) {
     <header class="hero">
       <div>
         <h1 class="hero-name">${avatar(c, "md")}<span>${nameHtml(c)} ${c.name ? badge(c, "name") : ""}</span></h1>
-        <div class="hero-zh">${zh(c.name_zh)}${c.profile?.real_name ? ` · <span class="muted">real name</span> ${val(c, "profile.real_name")} ${badge(c, "profile.real_name")}` : ""}</div>
+        <div class="hero-zh">${zh(c.name_zh)}${c.profile?.real_name ? ` · <span class="muted">real name</span> ${val(c, "profile.real_name")} ${badge(c, "profile.real_name")}${aliasHtml(c, "profile.real_name")}` : ""}</div>
       </div>
       <div class="hero-tier" data-tip="${esc(tierTip)}" tabindex="0">
         <span class="muted small">PvE tier</span> ${tierChip(t?.tier)}

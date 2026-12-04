@@ -1,0 +1,11 @@
+{
+ "about": "Other English spellings of a character's names from publisher announcements. The record keeps the game's English; the site shows the alias next to it and finds the character by both. Keyed by the Chinese wiki title, then by the field path in data/en.",
+ "characters": {
+  "云梦归人": {
+   "profile.real_name": [
+    {"en": "Huaxinfeng", "label": "patch notes 2026-11-27", "source": "publisher",
+     "source_url": "https://steamcommunity.com/games/1097430/announcements/detail/697656603284865615"}
+   ]
+  }
+ }
+}

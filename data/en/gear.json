@@ -8482,7 +8482,7 @@
     "20% Crit Damage Boost",
     "60 Initial Rage"
    ],
-   "skill": "[Celestial Magistrate]'s Tenacity +15, and all DMG dealt by [Celestial Magistrate] increased by (6.00%-10.00%).",
+   "skill": "[Celestial Arbiter]'s Tenacity +15, and all DMG dealt by [Celestial Arbiter] increased by (6.00%-10.00%).",
    "set": null,
    "extract_skill": "Cannot be extracted",
    "embed_recommendations": null,
@@ -8518,18 +8518,6 @@
     ],
     "untranslated_lore": [
      "description"
-    ],
-    "unofficial_names": [
-     {
-      "path": "skill",
-      "zh": "司正天座",
-      "en": "Celestial Magistrate"
-     },
-     {
-      "path": "skill",
-      "zh": "司正天座",
-      "en": "Celestial Magistrate"
-     }
     ]
    }
   },

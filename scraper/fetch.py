@@ -105,6 +105,15 @@ class RetryableError(Exception):
     pass
 
 
+class WikiRateLimited(RuntimeError):
+    """HTTP 567: BWIKI blocks the client for a while. Retrying only extends the block, so the
+    run stops at once (exit code RATE_LIMITED); re-run later."""
+
+
+RATE_LIMITED = 3   # exit code of fetch.py / resolve_missing.py when the wiki blocks us
+RATE_LIMIT_MSG = "wiki rate limit (HTTP 567), try later"
+
+
 class Api:
     def __init__(self, session: requests.Session | None = None) -> None:
         self.s = session or requests.Session()
@@ -123,6 +132,8 @@ class Api:
                 self.requests += 1
                 r = self.s.get(API, params=params, timeout=TIMEOUT)
                 self.last = time.monotonic()
+                if r.status_code == 567:
+                    raise WikiRateLimited(RATE_LIMIT_MSG)   # not retried
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RetryableError(f"HTTP {r.status_code}")
                 r.raise_for_status()
@@ -179,27 +190,27 @@ def _resolve(alias: dict[str, str], q: dict) -> None:
 
 
 def page_meta(api: Api, titles: list[str]) -> dict[str, dict]:
-    """Current revid + transcluded templates for each title (batched).
+    """Current revid of each title: prop=revisions (ids only), BATCH titles per request.
 
-    Returns {requested_title: {"title", "pageid", "ns", "revid", "missing", "templates"}}.
+    Returns {requested_title: {"title", "pageid", "ns", "revid", "missing"}}.
     """
     result: dict[str, dict] = {}
+    titles = list(dict.fromkeys(titles))
     for i in range(0, len(titles), BATCH):
         part = titles[i:i + BATCH]
         pages: dict[str, dict] = {}
         alias = {t: t for t in part}
-        for chunk in api.query_all(titles="|".join(part), prop="info|templates",
-                                   tllimit="max", redirects=1):
+        for chunk in api.query_all(titles="|".join(part), prop="revisions", rvprop="ids", redirects=1):
             q = chunk.get("query", {})
             _resolve(alias, q)
             for p in q.get("pages", []):
                 rec = pages.setdefault(p["title"], {
                     "title": p["title"], "pageid": p.get("pageid"), "ns": p.get("ns"),
-                    "revid": None, "missing": False, "templates": [],
+                    "revid": None, "missing": False,
                 })
-                rec["revid"] = rec["revid"] or p.get("lastrevid")
+                revs = p.get("revisions") or []
+                rec["revid"] = rec["revid"] or (revs[0]["revid"] if revs else None)
                 rec["missing"] = rec["missing"] or bool(p.get("missing") or p.get("invalid"))
-                rec["templates"] += [t["title"] for t in p.get("templates", [])]
         for req, real in alias.items():
             if real in pages:
                 result[req] = pages[real]
@@ -207,17 +218,21 @@ def page_meta(api: Api, titles: list[str]) -> dict[str, dict]:
 
 
 def fetch_contents(api: Api, titles: list[str]) -> dict[str, dict]:
-    """Wikitext of up to BATCH titles per request. Returns {requested_title: content}."""
+    """Wikitext and transcluded templates of up to BATCH titles per request.
+
+    Returns {requested_title: content}."""
     result: dict[str, dict] = {}
     for i in range(0, len(titles), BATCH):
         part = titles[i:i + BATCH]
         alias = {t: t for t in part}
         got: dict[str, dict] = {}
-        for chunk in api.query_all(titles="|".join(part), prop="revisions",
+        templates: dict[str, list[str]] = {}
+        for chunk in api.query_all(titles="|".join(part), prop="revisions|templates", tllimit="max",
                                    rvprop="ids|timestamp|content", rvslots="main", redirects=1):
             q = chunk.get("query", {})
             _resolve(alias, q)
             for p in q.get("pages", []):
+                templates.setdefault(p["title"], []).extend(t["title"] for t in p.get("templates", []))
                 if p.get("missing") or not p.get("revisions"):
                     continue
                 rev = p["revisions"][0]
@@ -228,7 +243,8 @@ def fetch_contents(api: Api, titles: list[str]) -> dict[str, dict]:
                 }
         for req, real in alias.items():
             if real in got:
-                result[req] = {**got[real], "redirected_from": req if real != req else None}
+                result[req] = {**got[real], "templates": sorted(set(templates.get(real, []))),
+                               "redirected_from": req if real != req else None}
     return result
 
 
@@ -240,7 +256,7 @@ def _fail(man: dict, key: str, reason: str, manifest_path: Path | None = None) -
 def download_group(api: Api, man: dict, group: str, titles: list[str], force: bool,
                    meta: dict[str, dict] | None = None, extra: dict | None = None, *,
                    manifest_path: Path | None = None) -> dict[str, dict]:
-    log(f"[{group}] {len(titles)} titles: checking revids")
+    log(f"[{group}] {len(titles)} titles" + (": checking revids" if meta is None else ""))
     meta = meta if meta is not None else page_meta(api, titles)
     todo = []
     skipped = 0
@@ -263,6 +279,8 @@ def download_group(api: Api, man: dict, group: str, titles: list[str], force: bo
         part = todo[i:i + BATCH]
         try:
             contents = fetch_contents(api, part)
+        except WikiRateLimited:
+            raise
         except Exception as e:  # noqa: BLE001 - record and continue
             for t in part:
                 _fail(man, f"{group}/{t}", str(e), manifest_path)
@@ -282,7 +300,6 @@ def download_group(api: Api, man: dict, group: str, titles: list[str], force: bo
                 "source_url": page_url(c["title"]),
                 "permalink": f"{API.replace('api.php', 'index.php')}?oldid={c['revid']}",
                 "fetched_at": fetched,
-                "templates": sorted(set(meta[title]["templates"])),
                 "license": "CC BY-NC-SA 4.0, source: BWIKI bookofyog",
                 **(extra or {}),
             }
@@ -315,6 +332,8 @@ def download_smw(api: Api, man: dict, group: str, force: bool) -> None:
             continue
         try:
             data = api.get(action="browsebysubject", subject=title)
+        except WikiRateLimited:
+            raise
         except Exception as e:  # noqa: BLE001
             _fail(man, skey, str(e))
             log(f"  {title}: SMW FAILED ({e})")
@@ -347,6 +366,8 @@ def download_rendered(api: Api, man: dict, title: str) -> None:
     key = f"rendered/{title}"
     try:
         data = api.get(action="parse", page=title, prop="text|links|revid")
+    except WikiRateLimited:
+        raise
     except Exception as e:  # noqa: BLE001
         _fail(man, key, str(e))
         return
@@ -386,6 +407,19 @@ def download_guide_sources(api: Api, force: bool) -> int:
     return 1 if man["failed"] else 0
 
 
+def character_templates(titles: list[str]) -> dict[str, list[str]]:
+    """{template: [character pages]} from the stored character pages (their prop=templates,
+    saved when the page was downloaded), so unchanged pages cost no request."""
+    usage: dict[str, list[str]] = {}
+    for t in titles:
+        path = RAW / "characters" / (safe_name(t) + ".json")
+        if not path.exists():
+            continue
+        for tpl in json.loads(path.read_text(encoding="utf-8")).get("templates", []):
+            usage.setdefault(tpl, []).append(t)
+    return usage
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="re-download everything")
@@ -393,16 +427,30 @@ def main() -> int:
     args = ap.parse_args()
 
     api = Api()
-    if args.guides_only:
-        return download_guide_sources(api, args.force)
-    man = load_manifest()
+    man = None
+    try:
+        if args.guides_only:
+            return download_guide_sources(api, args.force)
+        man = load_manifest()
+        return run(api, man, args.force)
+    except WikiRateLimited:
+        if man is not None:
+            man["run_finished"] = now_iso()
+            man["api_requests_last_run"] = api.requests
+            man["stopped"] = RATE_LIMIT_MSG
+            write_json(MANIFEST, man)
+        log(f"STOPPED: {RATE_LIMIT_MSG} ({api.requests} requests this run; pages fetched so far are kept)")
+        return RATE_LIMITED
+
+
+def run(api: Api, man: dict, force: bool) -> int:
     man["run_started"] = now_iso()
+    man.pop("stopped", None)
     man.setdefault("category_non_articles", {})
     if isinstance(man["category_non_articles"], list):   # format of step 1
         man["category_non_articles"] = {"Category:黑卫": man["category_non_articles"]}
 
-    # 1-2. category groups
-    metas: dict[str, dict] = {}
+    # 1. category lists (one request each)
     titles_by_group: dict[str, list[str]] = {}
     for group, cat in CATEGORY_GROUPS.items():
         log(f"listing {cat}")
@@ -416,7 +464,6 @@ def main() -> int:
         man["category_non_articles"][cat] = other
         log(f"  {len(members)} members, {len(titles)} articles, {len(other)} other (not downloaded)")
         titles_by_group[group] = titles
-        metas[group] = download_group(api, man, group, titles, args.force)
 
     # characters that are linked from 首页 / tier lists but not in Category:黑卫
     extra_chars: list[str] = []
@@ -424,29 +471,40 @@ def main() -> int:
         prev = json.loads(COMPLETENESS.read_text(encoding="utf-8"))
         extra_chars = [t for t in prev.get("extra_character_titles", [])
                        if t not in titles_by_group["characters"]]
+    known_templates = sorted(character_templates(titles_by_group["characters"] + extra_chars))
+
+    # 2. revids of every page at once (prop=revisions, BATCH titles per request)
+    every = [t for ts in titles_by_group.values() for t in ts] + extra_chars + EXTRA_PAGES         + BLACK_STONE_PAGES + known_templates
+    log(f"checking revids of {len(set(every))} pages")
+    meta = page_meta(api, every)
+
+    def pick(titles: list[str]) -> dict[str, dict]:
+        return {t: meta[t] for t in titles if t in meta}
+
+    # 3. download what changed: category groups, overview pages, 黑石 sources
+    for group, titles in titles_by_group.items():
+        download_group(api, man, group, titles, force, meta=pick(titles))
     if extra_chars:
-        download_group(api, man, "characters", extra_chars, args.force,
+        download_group(api, man, "characters", extra_chars, force, meta=pick(extra_chars),
                        extra={"in_category_黑卫": False})
+    download_group(api, man, "pages", EXTRA_PAGES, force, meta=pick(EXTRA_PAGES))
+    download_group(api, man, "black_stones", BLACK_STONE_PAGES, force, meta=pick(BLACK_STONE_PAGES))
 
-    # 3. overview pages, 黑石 sources
-    download_group(api, man, "pages", EXTRA_PAGES, args.force)
-    download_group(api, man, "black_stones", BLACK_STONE_PAGES, args.force)
-
-    # 4. templates/modules used by character pages
-    usage: dict[str, list[str]] = {}
-    for t, m in metas["characters"].items():
-        for tpl in m.get("templates", []):
-            usage.setdefault(tpl, []).append(t)
+    # 4. templates/modules used by character pages (from the stored pages; new ones checked here)
+    usage = character_templates(titles_by_group["characters"] + extra_chars)
     write_json(RAW / "template_usage.json", {
         "note": "templates/modules transcluded by character pages (from prop=templates)",
         "fetched_at": now_iso(),
         "usage": {k: sorted(v) for k, v in sorted(usage.items())},
     })
-    download_group(api, man, "templates", sorted(usage), args.force)
+    new_templates = [t for t in sorted(usage) if t not in meta]
+    if new_templates:
+        meta.update(page_meta(api, new_templates))
+    download_group(api, man, "templates", sorted(usage), force, meta=pick(sorted(usage)))
 
-    # 5. SMW data
+    # 5. SMW data (only pages with a new revid)
     for group in SMW_GROUPS:
-        download_smw(api, man, group, args.force)
+        download_smw(api, man, group, force)
 
     # 6. rendered main page + completeness check
     for t in RENDERED_PAGES:
@@ -457,8 +515,8 @@ def main() -> int:
     new = [t for t in found if t not in titles_by_group["characters"] and t not in extra_chars]
     if new:
         log(f"completeness: {len(new)} characters outside Category:黑卫 -> downloading")
-        download_group(api, man, "characters", new, args.force, extra={"in_category_黑卫": False})
-        download_smw(api, man, "characters", args.force)
+        download_group(api, man, "characters", new, force, extra={"in_category_黑卫": False})
+        download_smw(api, man, "characters", force)
         completeness.run(api)
 
     man["run_finished"] = now_iso()

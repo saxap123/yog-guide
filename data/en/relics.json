@@ -1570,7 +1570,7 @@
    "quality": "Mythic",
    "max_level": 700,
    "character": {
-    "name": null,
+    "name": "Celestial Arbiter",
     "id": "char-2450"
    },
    "exclusive": [
@@ -1578,7 +1578,7 @@
     "15% Physical Damage Boost"
    ],
    "skills": [
-    "When equipped by [Celestial Magistrate], all DMG dealt increased by 5%+25%",
+    "When equipped by [Celestial Arbiter], all DMG dealt increased by 5%+25%",
     "Duration of [Bright as Sun and Moon] +1 second."
    ],
    "advanced_fixed_skill": null,
@@ -1628,6 +1628,7 @@
     "name_zh": "天律奥典",
     "sources": {
      "glossary": 33,
+     "names": 1,
      "translated": 2
     },
     "text_sources": {
@@ -1643,20 +1644,10 @@
       "path": "name",
       "zh": "天律奥典",
       "reason": "names.json/relics: not in tpl_sc_heirloom"
-     },
-     {
-      "path": "character",
-      "zh": "司正天座",
-      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
      }
     ],
     "untranslated_lore": null,
     "unofficial_names": [
-     {
-      "path": "skills[0]",
-      "zh": "司正天座",
-      "en": "Celestial Magistrate"
-     },
      {
       "path": "skills[1]",
       "zh": "昭如日月",

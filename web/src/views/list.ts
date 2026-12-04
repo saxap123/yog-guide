@@ -15,7 +15,8 @@ function factionIds(c: Rec): string[] {
 function matches(c: Rec): boolean {
   const q = state.q.trim().toLowerCase();
   if (q) {
-    const hay = [c.name, c.name_zh, c.profile?.real_name].filter(Boolean).join(" ").toLowerCase();
+    const aliases = Object.values<{ en: string }[]>(c.aliases ?? {}).flat().map((x) => x.en);
+    const hay = [c.name, c.name_zh, c.profile?.real_name, ...aliases].filter(Boolean).join(" ").toLowerCase();
     if (!hay.includes(q)) return false;
   }
   if (state.element && c.element !== state.element) return false;

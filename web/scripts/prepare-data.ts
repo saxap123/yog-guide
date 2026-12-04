@@ -50,6 +50,10 @@ const tmDir = path.join(ROOT, "translate", "manual", "texts");
 for (const f of fs.readdirSync(tmDir).filter((f) => f.endsWith(".json")).sort()) {
   Object.assign(tm, load(path.join(tmDir, f)).texts);
 }
+// other English spellings from publisher announcements (shown next to the name, searchable)
+const aliasTable: Record<string, Record<string, { en: string; label: string; source_url: string }[]>> = load(
+  path.join(ROOT, "translate", "manual", "aliases.json"),
+).characters;
 const unofficialTable: Record<string, { en: string; kind: string; note: string }> = load(
   path.join(ROOT, "translate", "manual", "unofficial_names.json"),
 ).names;
@@ -242,6 +246,7 @@ for (const f of fs.readdirSync(path.join(EN, "characters")).sort()) {
     ...strip(en, ["unlinked", "placeholders_nulled", "parse_notes", "lore", "affection", "portraits", "i18n", "in_category_黑卫"]),
     name_zh: en.page_title,
     builds,
+    aliases: aliasTable[en.page_title] ?? {},
     _a: a,
   });
 }

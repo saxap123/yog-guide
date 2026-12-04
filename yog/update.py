@@ -17,9 +17,14 @@
 Afterwards: new names without English in data/names.json are listed, and data/CHANGELOG.md gets an
 entry (records added / changed / removed, PvE tier changes, wiki pages with a new revid).
 
-The "before" state is kept in translate/work/update_baseline.json until an update finishes, so an
-update that stopped (failed check, missing translations) and is re-run with --offline still reports
-everything against the last finished update.
+The changelog compares with the last commit (git HEAD: data/en, data/names.json, the wiki revids in
+data/raw/manifest.json, data/CHANGELOG.md). Re-runs before a commit replace their entry instead of adding
+another, and the page count includes pages fetched by an earlier run. An update that stopped (failed check,
+missing translations, wiki rate limit) leaves translate/work/update_unfinished, so the next run goes on even
+when the wiki has nothing new. Without git, the state at the start of the update is used
+(translate/work/update_baseline.json).
+
+HTTP 567 from the wiki (rate limit) stops the update at once: "wiki rate limit, try later".
 
 Options:
   --offline   no network: skip steps 1–2 (use data/raw as it is)
@@ -35,8 +40,11 @@ import hashlib
 import json
 import os
 import re
+import io
 import subprocess
 import sys
+import tarfile
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,7 +55,9 @@ MANIFEST = DATA / "raw" / "manifest.json"
 NAMES = DATA / "names.json"
 CHANGELOG = DATA / "CHANGELOG.md"
 TODO = ROOT / "translate" / "work" / "todo.json"
-BASELINE = ROOT / "translate" / "work" / "update_baseline.json"
+BASELINE = ROOT / "translate" / "work" / "update_baseline.json"   # only without git
+UNFINISHED = ROOT / "translate" / "work" / "update_unfinished"
+RATE_LIMITED = 3   # exit code of scraper/fetch.py and resolve_missing.py on HTTP 567
 WEB = ROOT / "web"
 
 # provenance / bookkeeping fields: a change there alone is a new revision, not a data change
@@ -75,8 +85,9 @@ def h(v) -> str:
 
 
 # ---- snapshot of the data --------------------------------------------------------------------
-def records() -> dict[str, dict]:
+def records(base: Path = ROOT) -> dict[str, dict]:
     """key -> {kind, label, fields: {field: hash}, revid} for every record of data/en."""
+    EN = base / "data" / "en"  # noqa: N806
     out: dict[str, dict] = {}
 
     def add(key, kind, rec):
@@ -98,35 +109,60 @@ def records() -> dict[str, dict]:
     return out
 
 
-def tiers() -> dict[str, str]:
-    """PvE tier per character (the site shows PvE only)."""
-    p = EN / "tiers.json"
+def tiers(base: Path = ROOT) -> dict[str, list]:
+    """PvE tier per character (the site shows PvE only): Chinese name -> [label, tier].
+
+    Keyed by the Chinese name, so a character that gets its English name is not reported as
+    removed from the tier list and added again."""
+    p = base / "data" / "en" / "tiers.json"
     if not p.exists():
         return {}
     out = {}
     for t in jload(p)["items"]:
         if t.get("mode") == "PVE":
-            out[f"{t.get('character')} ({t.get('character_zh')})"] = t.get("tier")
+            out[t.get("character_zh")] = [f"{t.get('character')} ({t.get('character_zh')})", t.get("tier")]
     return out
 
 
-def names() -> dict[str, dict[str, str | None]]:
-    if not NAMES.exists():
+def names(base: Path = ROOT) -> dict[str, dict[str, str | None]]:
+    p = base / "data" / "names.json"
+    if not p.exists():
         return {}
-    n = jload(NAMES)
+    n = jload(p)
     return {c: {zh: (e or {}).get("en") for zh, e in n.get(c, {}).items()} for c in NAME_CATS}
 
 
-def revids() -> dict[str, int | None]:
-    if not MANIFEST.exists():
+def revids(base: Path = ROOT) -> dict[str, int | None]:
+    p = base / "data" / "raw" / "manifest.json"
+    if not p.exists():
         return {}
-    return {k: v.get("revid") for k, v in jload(MANIFEST).get("pages", {}).items()}
+    return {k: v.get("revid") for k, v in jload(p).get("pages", {}).items()}
 
 
-def snapshot() -> dict:
+def snapshot(base: Path = ROOT, taken_at: str | None = None) -> dict:
     todo = jload(TODO).get("texts", {}) if TODO.exists() else {}
-    return {"taken_at": now(), "revids": revids(), "records": records(), "tiers": tiers(),
-            "names": names(), "todo": sorted(todo)}
+    cl = base / "data" / "CHANGELOG.md"
+    return {"taken_at": taken_at or now(), "revids": revids(base), "records": records(base), "tiers": tiers(base),
+            "names": names(base), "todo": sorted(todo),
+            "changelog": cl.read_text(encoding="utf-8") if cl.exists() else None}
+
+
+def committed_snapshot(ref: str = "HEAD") -> dict | None:
+    """The state of the last commit (git archive of the compared files), or None without git."""
+    paths = ["data/en", "data/names.json", "data/raw/manifest.json", "data/CHANGELOG.md"]
+    try:
+        date = subprocess.run(["git", "log", "-1", "--format=%cI", ref], cwd=ROOT, capture_output=True,
+                              text=True, check=True).stdout.strip()
+        tar = subprocess.run(["git", "archive", "--format=tar", ref, *paths], cwd=ROOT, capture_output=True,
+                             check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+            t.extractall(tmp, filter="data")
+        snap = snapshot(Path(tmp), taken_at=date)
+    snap["ref"] = ref
+    return snap
 
 
 def now() -> str:
@@ -176,7 +212,9 @@ def diff(before: dict, after: dict) -> dict:
             elif ra[k].get("revid") != rb[k].get("revid"):
                 revised.append({**ra[k], "revid_before": rb[k].get("revid")})
     tb, ta = before["tiers"], after["tiers"]
-    tier_changes = [(c, tb.get(c), ta.get(c)) for c in sorted(set(tb) | set(ta)) if tb.get(c) != ta.get(c)]
+    tier = lambda d, c: (d.get(c) or [None, None])[1]  # noqa: E731
+    tier_changes = [((ta.get(c) or tb.get(c))[0], tier(tb, c), tier(ta, c))
+                    for c in sorted(set(tb) | set(ta)) if tier(tb, c) != tier(ta, c)]
     vb, va = before["revids"], after["revids"]
     pages = [(k, vb.get(k), va[k]) for k in sorted(va) if vb.get(k) != va[k]]
     gone_pages = [k for k in sorted(vb) if k not in va]
@@ -249,12 +287,16 @@ def changelog_entry(d: dict, before: dict, unofficial_missing: dict) -> str:
     return "\n".join(L)
 
 
-def write_changelog(entry: str) -> None:
+def write_changelog(entry: str, base_text: str | None = None) -> None:
+    """Prepend the entry to base_text (the committed changelog: earlier uncommitted entries are
+    replaced), or to the current file without git."""
     head = ("# Changelog (data)\n\nWhat changed in `data/en` with each `python -m yog update` "
             "(newest first). Source: BWIKI 依盖之书, CC BY-NC-SA 4.0.\n\n")
-    old = CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else head
+    old = base_text if base_text is not None else (CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else head)
+    old = old.replace("\r\n", "\n")
     body = old[len(head):] if old.startswith(head) else old
-    CHANGELOG.write_text(head + entry.rstrip() + "\n\n" + body.lstrip(), encoding="utf-8")
+    with open(CHANGELOG, "w", encoding="utf-8", newline="\n") as f:
+        f.write(head + entry.rstrip() + "\n\n" + body.lstrip())
 
 
 # ---- main ------------------------------------------------------------------------------------
@@ -277,32 +319,48 @@ def main(argv: list[str]) -> int:
               file=sys.stderr)
         return 2
 
-    resumed = BASELINE.exists()
-    if resumed:
-        before = jload(BASELINE)
-        print(f"unfinished update found: comparing with the state of {before['taken_at']}")
-    else:
-        before = snapshot()
-        BASELINE.parent.mkdir(parents=True, exist_ok=True)
-        BASELINE.write_text(json.dumps(before, ensure_ascii=False), encoding="utf-8")
+    before = committed_snapshot()
+    if before is not None:
+        resumed = UNFINISHED.exists()
+        print(f"comparing with the last commit ({before['taken_at']})"
+              + ("; an unfinished update is continued" if resumed else ""))
+    else:  # no git: the state at the start of the first unfinished update
+        resumed = BASELINE.exists()
+        if resumed:
+            before = jload(BASELINE)
+            print(f"unfinished update found: comparing with the state of {before['taken_at']}")
+        else:
+            before = snapshot()
+            BASELINE.parent.mkdir(parents=True, exist_ok=True)
+            BASELINE.write_text(json.dumps(before, ensure_ascii=False), encoding="utf-8")
+    start_rev = revids()
+    UNFINISHED.parent.mkdir(parents=True, exist_ok=True)
+    UNFINISHED.write_text(now(), encoding="utf-8")
 
     warnings: list[str] = []
     try:
         if not a.offline:
-            code, _ = run("1/9 fetch: wiki pages with a new revid", py("scraper/fetch.py"), ok=(0, 1))
+            code, _ = run("1/9 fetch: wiki pages with a new revid", py("scraper/fetch.py"), ok=(0, 1, RATE_LIMITED))
+            if code == RATE_LIMITED:
+                raise StepFailed("wiki rate limit, try later (HTTP 567: the wiki blocks requests for a while)")
             if code == 1:
                 warnings.append("some pages failed to download (data/raw/manifest.json → failed); re-run later")
         now_rev = revids()
+        fetched = [k for k in now_rev if start_rev.get(k) != now_rev[k]]
         changed_pages = [k for k in now_rev if before["revids"].get(k) != now_rev[k]]
-        print(f"\nwiki pages with a new revision: {len(changed_pages)}")
+        print(f"\nwiki pages with a new revision: {len(fetched)} in this run, {len(changed_pages)} since the last commit")
         for k in changed_pages[:50]:
             print(f"  {k}: {before['revids'].get(k)} -> {now_rev[k]}")
-        if not changed_pages and not a.rebuild and not resumed:
+        if not fetched and not a.rebuild and not resumed:
+            UNFINISHED.unlink(missing_ok=True)
             BASELINE.unlink(missing_ok=True)
             print("nothing new on the wiki; data and site left as they are (use --rebuild to rebuild anyway)")
             return 1 if warnings else 0
-        if changed_pages and not a.offline:
-            run("2/9 lookup of unlinked build items (step 2b)", py("scraper/resolve_missing.py"))
+        if fetched and not a.offline:
+            code, _ = run("2/9 lookup of unlinked build items (step 2b)", py("scraper/resolve_missing.py"),
+                          ok=(0, RATE_LIMITED))
+            if code == RATE_LIMITED:
+                raise StepFailed("wiki rate limit, try later (HTTP 567: the wiki blocks requests for a while)")
         run("3/9 parse: inventory", py("scraper/inventory.py"))
         run("3/9 parse: data/raw -> data/zh", py("parse_zh/build.py"))
         run("4/9 translate: names", py("translate/build_names.py"))
@@ -321,7 +379,9 @@ def main(argv: list[str]) -> int:
 
         after = snapshot()
         d = diff(before, after)
-        write_changelog(changelog_entry(d, before, unofficial_missing))
+        write_changelog(changelog_entry(d, before, unofficial_missing),
+                        before.get("changelog") if before.get("ref") else None)
+        UNFINISHED.unlink(missing_ok=True)
         BASELINE.unlink(missing_ok=True)
 
         if not a.no_build:
