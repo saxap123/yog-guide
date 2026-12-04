@@ -3,6 +3,8 @@ export interface GuideName {
   zh?: string;
   href?: string;
   icon?: { kind: "gear" | "characters" | "black_stones"; id: string };
+  /** no official English: shown with the "unofficial name" mark */
+  unofficial?: { note: string; kind: string };
 }
 
 export interface GuideScreenshot {
@@ -10,8 +12,12 @@ export interface GuideScreenshot {
   alt: string;
   width: number;
   height: number;
-  src: string;
+  /** served image; missing when the wiki could not be reached at build time or IMAGES=none */
+  src?: string;
+  /** the wiki file page of the original image */
   source: string;
+  /** the wiki article the screenshot comes from, at the cited revision */
+  credit: { page: string; author?: string; href: string };
   notes: GuideName[][];
 }
 

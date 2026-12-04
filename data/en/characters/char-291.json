@@ -691,6 +691,11 @@
     "path": "runes.main[6].name",
     "zh": "逐日",
     "en": "Sun Chasing"
+   },
+   {
+    "path": "runes.note",
+    "zh": "逐日",
+    "en": "Sun Chasing"
    }
   ]
  }

@@ -29,7 +29,8 @@ Wiki typos are kept as written.
 
 **Not covered.** Official English names and game texts (marked `source: "game_db"` / “official”) are
 © HangZhou QiHeShe Technology and are included only as short names and descriptions for reference.
-Game imagery in the character and item icons and the guide screenshots is © HangZhou QiHeShe
-Technology. The beginner screenshots under `web/public/guide-images/start-here/` are sourced from
-[新手起号 by 夜月](https://wiki.biligame.com/bookofyog/index.php?oldid=8271). Each figure links to the
-original image, and its English caption translates the author’s callouts.
+Game art is not in this repository; the website shows game icons © HangZhou QiHeShe Technology.
+The beginner guide screenshots by 夜月 ([新手起号](https://wiki.biligame.com/bookofyog/index.php?oldid=8271))
+show game imagery © HangZhou QiHeShe Technology; they are loaded from the wiki when the site is built.
+Each figure credits the page and links to the original file, and its English caption translates the
+author’s callouts.

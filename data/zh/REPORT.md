@@ -322,7 +322,7 @@ Lookup order for a name not in the category downloads: wiki `action=query&titles
 |---|---|---|
 | build item names linked | 897 / 1118 | 901 / 1120 |
 | distinct unlinked build item names | 107 | 105 |
-| …of the unlinked build item names: found in the game DB (game_id recorded) | — | 98 |
+| …of the unlinked build item names: found in the game DB (game_id recorded) | — | 100 |
 | recommended rune names linked | 249 / 258 | 253 / 262 |
 
 «before» = step 2: names exactly as written on the pages, only the category pages of step 1. «after» = names split on `，` + pages found by the lookup. Totals differ because a split name counts twice.
@@ -394,6 +394,7 @@ Lookup order for a name not in the category downloads: wiki `action=query&titles
 | 碎星项链 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#4013 text 8335 | 百花旅者, 怒气装备 | 百花旅者 / «血包» / 项链 |
 | 祈祷系带 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#1029 text 54209 | 分解装备, 魂棺语者, 绯晶战影 | 绯晶战影 / «450配装» / 腰带; 魂棺语者 / «450配装» / 腰带 |
 | 神圣守护 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#11020 text 3830 | 纯白之羽 | 纯白之羽 / «大招无敌流» / 头盔 |
+| 神圣智手 | gear | no wiki page; exists in the game DB | — | tpl_sc_index_equipment#902 | 司正天座 | 司正天座 / «蹲» / 护手 |
 | 穿杨圣裁 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90318 text 64403 | 战争之蹄 | 战争之蹄 / «800级» / 武器 |
 | 精灵飞羽 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#13003 text 3927 | 北境公主, 百花旅者, 分解装备 | 北境公主 / «450级弹射流» / 圣物; 北境公主 / «450工具人» / 圣物; 夜行暹罗 / «450级» / 圣物; 天邪魅影 / «450级» / 圣物 (+1) |
 | 紫怒之盾 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90263 text 63093 | 炙光之舞, 传承之龙 | 传承之龙 / «450级» / 副手; 炙光之舞 / «800减抗装» / 副手 |
@@ -408,6 +409,7 @@ Lookup order for a name not in the category downloads: wiki `action=query&titles
 | 花间圣戒 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90053 text 59200 | 百花旅者 | 百花旅者 / «血包» / 戒指 |
 | 苍狼骑士带 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#95057 text 85347 | 爱恋花见 | 爱恋花见 / «＜3血阶» / 腰带; 爱恋花见 / «≥3血阶» / 腰带 |
 | 萧瑟鸣锋 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90372 text 81485 | 玉尘灵仙 | 玉尘灵仙 / «1000级» / 专武 |
+| 蔷薇之心 | gear | wiki page exists but is empty; exists in the game DB | — | tpl_sc_equipment#2038 text 55367 | — | 司正天座 / «蹲» / 戒指 |
 | 蛇灵之怒 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90022 text 56452 | 炽焰降生 | 炽焰降生 / «450级» / 项链 |
 | 血钩吊坠 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#4004 text 4069 | 辉耀之链, 幽影绝链, 蚀骨魂龙 | 月渊龙女 / «450级» / 项链; 蚀骨魂龙 / «450级» / 项链 |
 | 贵族手套 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#3011 text 8325 | 纯白之羽, 绚彩星绘, 回怒装备 | 纯白之羽 / «大招无敌流» / 护手; 绚彩星绘 / «450级» / 护手; 霓裳若仙 / «450» / 护手 |
@@ -442,8 +444,6 @@ Lookup order for a name not in the category downloads: wiki `action=query&titles
 | 龙脊寒枪 | gear | no wiki page; exists in the game DB | — | tpl_sc_equipment#90385 text 87822 | 璨然银龙 | 璨然银龙 / «450级» / 武器; 璨然银龙 / «800级» / 武器 |
 | 任意太古装备 | gear | not an item name | — | — | 霓裳若仙, 爱恋花见, 司正天座 | 千宵月守 / «1000级» / 卡牌; 司正天座 / «蹲» / 卡牌; 司正天座 / «蹲» / 鞋子; 爱恋花见 / «＜3血阶» / 卡牌 (+5) |
 | 拂晓 | gear | found nowhere (wiki, game DB) | — | — | 圣翼降临, 胜利昭告, 拂光破雪 | 云梦归人 / «蹲» / 武器 |
-| 神圣智手 | gear | found nowhere (wiki, game DB) | — | — | 司正天座 | 司正天座 / «蹲» / 护手 |
-| 蔷薇之心 | gear | found nowhere (wiki, game DB) | — | — | — | 司正天座 / «蹲» / 戒指 |
 | 宗室礼鞋 | gear | probably a typo — candidate below (unverified) | 宗室礼靴 (gear-1282; similar name in gear.json) | — | 绯红荆棘 | 绯红荆棘 / «帆船800级» / 鞋子 |
 | 怒焰微印 | gear | probably a typo — candidate below (unverified) | 怒焰徽印 (no id; similar name in game DB) | — | 炙光之舞 | 炙光之舞 / «800减抗装» / 徽章 |
 | 聚能铠甲 | gear | probably a typo — candidate below (unverified) | 聚魔铠甲 (gear-1284; similar name in gear.json) | — | 夜行暹罗 | 夜行暹罗 / «帆船800级» / 衣服 |
@@ -451,9 +451,9 @@ Lookup order for a name not in the category downloads: wiki `action=query&titles
 | 铁荆 | runes | probably a typo — candidate below (unverified) | 铁棘 (rune-1420; similar name in runes.json) | — | 战争之蹄, 长辉照夜, 玉尘灵仙 | 云梦归人 / 辅助符文; 婆娑轮舞 / 辅助符文; 战争之蹄 / 辅助符文; 玉尘灵仙 / 辅助符文 (+1) |
 | 锻钢 | runes | probably a typo — candidate below (unverified) | 断钢 (rune-1997; similar name in runes.json) | — | 长辉照夜, 玉尘灵仙, 蚀骨魂龙 | 玉尘灵仙 / 主符文 (option of «锻钢/绝刃»); 蚀骨魂龙 / 主符文 (option of «锻钢/绝刃»); 长辉照夜 / 主符文 (option of «锻钢/绝刃») |
 
-Totals: no wiki page; exists in the game DB: 98, probably a typo — candidate below (unverified): 6, found nowhere (wiki, game DB): 3, not an item name: 1
+Totals: no wiki page; exists in the game DB: 100, probably a typo — candidate below (unverified): 6, found nowhere (wiki, game DB): 1, not an item name: 1
 
-Existing game IDs and lookup matches were reused from the checked-in September snapshot results. The unpacked database was unavailable for new matches.
+Game DB used: `data/raw/game_db/08.database` (45283 text entries, 1226 item names in equipment/rune/heirloom/blackStone tables). Only ids are written to data/zh; see `docs/GAMEDB.md`.
 
 ## Build tab labels (`tier_kind`)
 

@@ -1180,6 +1180,13 @@
   ],
   "untranslated_lore": [
    "lore"
+  ],
+  "unofficial_names": [
+   {
+    "path": "runes.note",
+    "zh": "万象",
+    "en": "Myriad Forms"
+   }
   ]
  }
 }

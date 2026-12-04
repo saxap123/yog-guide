@@ -1,6 +1,7 @@
 /**
  * npm run build [-- --images=icons|full|none]   (or the IMAGES environment variable; default icons)
- * data step -> image step -> type check -> vite build. No network.
+ * guide screenshot step -> data step -> image step -> type check -> vite build.
+ * Network: only the guide screenshots that are not cached yet (from the wiki; the build passes without them).
  */
 import { spawnSync } from "node:child_process";
 
@@ -17,6 +18,7 @@ const run = (cmd: string, args: string[], shell = false) => {
   const r = shell ? spawnSync([cmd, ...args].join(" "), { ...opts, shell: true }) : spawnSync(cmd, args, opts);
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
+run(process.execPath, ["scripts/prepare-guide-images.ts"]);
 run(process.execPath, ["scripts/prepare-data.ts"]);
 run(process.execPath, ["scripts/prepare-images.ts"]);
 run("npx", ["tsc", "--noEmit"], true);

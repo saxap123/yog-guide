@@ -31,10 +31,17 @@ const load = (p: string): J => JSON.parse(fs.readFileSync(p, "utf8"));
 // ---- lookups ------------------------------------------------------------------------------
 const namesJson = load(path.join(ROOT, "data", "names.json"));
 const names = new Map<string, Map<string, O>>();
+// names from translate/manual/names.json without official English (our translations, publisher spellings
+// not tied to a specific announcement): zh -> en -> {note, kind}; marked "unofficial name" on the site
+const unofficialNames = new Map<string, Map<string, { note: string; kind: string }>>();
 for (const [cat, d] of Object.entries<J>(namesJson)) {
   if (cat === "meta") continue;
   for (const [zh, e] of Object.entries<J>(d)) {
-    if (e.en) (names.get(zh) ?? names.set(zh, new Map()).get(zh)!).set(e.en, e.source === "translated" ? "t" : "o");
+    if (!e.en) continue;
+    (names.get(zh) ?? names.set(zh, new Map()).get(zh)!).set(e.en, e.source === "translated" || e.unofficial ? "t" : "o");
+    if (e.unofficial) {
+      (unofficialNames.get(zh) ?? unofficialNames.set(zh, new Map()).get(zh)!).set(e.en, { note: e.note ?? "", kind: e.source });
+    }
   }
 }
 const gloss: Record<string, J> = load(path.join(ROOT, "data", "glossary.json")).terms;
@@ -151,6 +158,8 @@ function walk(zh: J, en: J, p: string, zp: string, ctx: Ctx, a: Annot, nulls: Ma
     return;
   }
   if (typeof en === "string") {
+    const uo = typeof zh === "string" ? unofficialNames.get(zh)?.get(en) : undefined;
+    if (uo && !a.uo[p]) a.uo[p] = [{ zh: zh as string, en, ...uo }];
     const o = leafOrigin(zh, en, p, ctx);
     stats[o]++;
     if (o !== "w") a.src[p] = o;

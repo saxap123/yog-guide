@@ -6,7 +6,7 @@
   "generated_by": "translate/build_glossary.py",
   "counts": {
    "game_db": 241,
-   "translated": 65,
+   "translated": 66,
    "missing": 6
   }
  },
@@ -23,14 +23,14 @@
    "source": "game_db",
    "text_id": 215,
    "category": "stat",
-   "count": 1230
+   "count": 1231
   },
   "体质": {
    "en": "Constitution",
    "source": "game_db",
    "text_id": 1657,
    "category": "stat",
-   "count": 980
+   "count": 981
   },
   "幸运": {
    "en": "Luck",
@@ -51,42 +51,42 @@
    "source": "game_db",
    "text_id": 157,
    "category": "stat",
-   "count": 319
+   "count": 320
   },
   "全伤害类型增幅": {
    "en": "All Damage Boost",
    "source": "game_db",
    "text_id": 2779,
    "category": "stat",
-   "count": 310
+   "count": 311
   },
   "暴击伤害减免": {
    "en": "Crit Damage Reduction",
    "source": "game_db",
    "text_id": 53987,
    "category": "stat",
-   "count": 310
+   "count": 311
   },
   "辅助技": {
    "en": "Support Skill",
    "source": "game_db",
    "text_id": 1586,
    "category": "skill_slot",
-   "count": 296
+   "count": 300
   },
   "通用辅助技": {
    "en": "General Support Skill",
    "source": "translated",
    "note": "wiki label for the shared support skills; game term 辅助技 = Support Skill",
    "category": "skill_slot",
-   "count": 296
+   "count": 300
   },
   "全伤害类型减免": {
    "en": "All Damage Reduction",
    "source": "game_db",
    "text_id": 2782,
    "category": "stat",
-   "count": 287
+   "count": 288
   },
   "全属性": {
    "en": "All Attrs",
@@ -110,7 +110,7 @@
    "source": "game_db",
    "text_id": 54027,
    "category": "stat",
-   "count": 220
+   "count": 221
   },
   "意志": {
    "en": "Willpower",
@@ -119,33 +119,33 @@
    "category": "stat",
    "count": 216
   },
-  "暴击倍率": {
-   "en": "Crit Damage Boost",
-   "source": "game_db",
-   "text_id": 2776,
-   "category": "stat",
-   "count": 211
-  },
   "物理强度": {
    "en": "Physical Power",
    "source": "game_db",
    "text_id": 257,
    "category": "stat",
-   "count": 211
+   "count": 216
+  },
+  "暴击倍率": {
+   "en": "Crit Damage Boost",
+   "source": "game_db",
+   "text_id": 2776,
+   "category": "stat",
+   "count": 212
   },
   "受到物理伤害降低": {
    "en": "Physical Damage Reduction",
    "source": "game_db",
    "text_id": 54026,
    "category": "stat",
-   "count": 205
+   "count": 206
   },
   "怒气": {
    "en": "Rage",
    "source": "translated",
    "note": "as in the game's compounds 怒气上限 Max Rage, 初始怒气 Initial Rage",
    "category": "stat",
-   "count": 167
+   "count": 169
   },
   "物理精通": {
    "en": "Physical Mastery",
@@ -173,21 +173,21 @@
    "source": "game_db",
    "text_id": 1588,
    "category": "skill_slot",
-   "count": 148
+   "count": 150
   },
   "战斗技": {
    "en": "Combat Skill",
    "source": "game_db",
    "text_id": 1587,
    "category": "skill_slot",
-   "count": 148
+   "count": 150
   },
   "普攻": {
    "en": "Normal Attack",
    "source": "game_db",
    "text_id": 58714,
    "category": "skill_slot",
-   "count": 148
+   "count": 150
   },
   "精神精通": {
    "en": "Mental Mastery",
@@ -222,7 +222,7 @@
    "source": "game_db",
    "text_id": 1955,
    "category": "slot",
-   "count": 135
+   "count": 136
   },
   "永恒": {
    "en": "Eternal",
@@ -236,20 +236,20 @@
    "source": "game_db",
    "text_id": 54175,
    "category": "slot",
-   "count": 127
-  },
-  "命中": {
-   "en": "Accuracy",
-   "source": "game_db",
-   "text_id": 2783,
-   "category": "stat",
-   "count": 124
+   "count": 128
   },
   "腰带": {
    "en": "Belt",
    "source": "game_db",
    "text_id": 1957,
    "category": "slot",
+   "count": 125
+  },
+  "命中": {
+   "en": "Accuracy",
+   "source": "game_db",
+   "text_id": 2783,
+   "category": "stat",
    "count": 124
   },
   "不可嵌入": {
@@ -263,49 +263,56 @@
    "source": "game_db",
    "text_id": 151,
    "category": "slot",
-   "count": 115
+   "count": 116
   },
   "徽章": {
    "en": "Emblem",
    "source": "game_db",
    "text_id": 54954,
    "category": "slot",
-   "count": 114
+   "count": 115
   },
   "衣服": {
    "en": "Armor",
    "source": "game_db",
    "text_id": 54176,
    "category": "slot",
-   "count": 111
+   "count": 112
   },
   "项链": {
    "en": "Necklace",
    "source": "game_db",
    "text_id": 54173,
    "category": "slot",
-   "count": 110
+   "count": 111
   },
   "圣物": {
    "en": "Relic",
    "source": "game_db",
    "text_id": 1954,
    "category": "slot",
-   "count": 109
+   "count": 110
   },
   "裤子": {
    "en": "Trousers",
    "source": "game_db",
    "text_id": 54953,
    "category": "slot",
-   "count": 106
+   "count": 107
   },
   "鞋子": {
    "en": "Shoes",
    "source": "game_db",
    "text_id": 56906,
    "category": "slot",
-   "count": 102
+   "count": 103
+  },
+  "戒指": {
+   "en": "Ring",
+   "source": "game_db",
+   "text_id": 54174,
+   "category": "slot",
+   "count": 101
   },
   "攻击速度": {
    "en": "Attack Speed",
@@ -314,12 +321,12 @@
    "category": "stat",
    "count": 101
   },
-  "戒指": {
-   "en": "Ring",
+  "卡牌": {
+   "en": "Card",
    "source": "game_db",
-   "text_id": 54174,
+   "text_id": 60582,
    "category": "slot",
-   "count": 100
+   "count": 99
   },
   "闪电穿透": {
    "en": "Lightning Penetration",
@@ -328,12 +335,12 @@
    "category": "stat",
    "count": 99
   },
-  "卡牌": {
-   "en": "Card",
+  "技能暴击": {
+   "en": "Skill Crit",
    "source": "game_db",
-   "text_id": 60582,
-   "category": "slot",
-   "count": 98
+   "text_id": 1939,
+   "category": "stat",
+   "count": 96
   },
   "火焰穿透": {
    "en": "Fire Penetration",
@@ -342,26 +349,19 @@
    "category": "stat",
    "count": 96
   },
-  "技能暴击": {
-   "en": "Skill Crit",
-   "source": "game_db",
-   "text_id": 1939,
-   "category": "stat",
-   "count": 95
-  },
   "副手": {
    "en": "Off-hand",
    "source": "game_db",
    "text_id": 1956,
    "category": "slot",
-   "count": 94
+   "count": 95
   },
   "耳坠": {
    "en": "Earrings",
    "source": "game_db",
    "text_id": 60583,
    "category": "slot",
-   "count": 90
+   "count": 91
   },
   "最大生命": {
    "en": "Max HP",
@@ -370,16 +370,16 @@
    "category": "in_text",
    "count": 84
   },
-  "暴击几率": {
-   "en": "Crit Chance",
-   "source": "translated",
-   "category": "stat",
-   "count": 75
-  },
   "物理伤害增幅": {
    "en": "Physical Damage Boost",
    "source": "game_db",
    "text_id": 2777,
+   "category": "stat",
+   "count": 77
+  },
+  "暴击几率": {
+   "en": "Crit Chance",
+   "source": "translated",
    "category": "stat",
    "count": 75
   },
@@ -387,49 +387,49 @@
    "en": "Support Skill 1",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "辅助技2": {
    "en": "Support Skill 2",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "辅助技3": {
    "en": "Support Skill 3",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "辅助技4": {
    "en": "Support Skill 4",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "通用辅助技1": {
    "en": "General Support Skill 1",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "通用辅助技2": {
    "en": "General Support Skill 2",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "通用辅助技3": {
    "en": "General Support Skill 3",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "通用辅助技4": {
    "en": "General Support Skill 4",
    "source": "translated",
    "category": "skill_slot",
-   "count": 74
+   "count": 75
   },
   "闪避": {
    "en": "Dodge (Attack)",
@@ -445,17 +445,17 @@
    "category": "in_text",
    "count": 71
   },
+  "女": {
+   "en": "Female",
+   "source": "translated",
+   "category": "profile",
+   "count": 71
+  },
   "冰霜穿透": {
    "en": "Frost Penetration",
    "source": "game_db",
    "text_id": 2798,
    "category": "stat",
-   "count": 70
-  },
-  "女": {
-   "en": "Female",
-   "source": "translated",
-   "category": "profile",
    "count": 70
   },
   "提高施加的治疗效果": {
@@ -514,19 +514,19 @@
    "category": "stat",
    "count": 65
   },
+  "物理抗性": {
+   "en": "Physical Resistance",
+   "source": "game_db",
+   "text_id": 54053,
+   "category": "stat",
+   "count": 64
+  },
   "闪电伤害增幅": {
    "en": "Lightning Damage Boost",
    "source": "game_db",
    "text_id": 2791,
    "category": "stat",
    "count": 64
-  },
-  "物理抗性": {
-   "en": "Physical Resistance",
-   "source": "game_db",
-   "text_id": 54053,
-   "category": "stat",
-   "count": 63
   },
   "追忆之帆-黑渊": {
    "en": "Paradox Sailing - Dark Abyss",
@@ -543,20 +543,13 @@
     "Rage Restored"
    ],
    "category": "stat",
-   "count": 60
+   "count": 61
   },
   "感知": {
    "en": "Perception",
    "source": "game_db",
    "text_id": 83603,
    "category": "in_text",
-   "count": 58
-  },
-  "火焰伤害增幅": {
-   "en": "Fire Damage Boost",
-   "source": "game_db",
-   "text_id": 2789,
-   "category": "stat",
    "count": 58
   },
   "冰霜伤害增幅": {
@@ -566,11 +559,18 @@
    "category": "stat",
    "count": 57
   },
+  "火焰伤害增幅": {
+   "en": "Fire Damage Boost",
+   "source": "game_db",
+   "text_id": 2789,
+   "category": "stat",
+   "count": 57
+  },
   "怒气值": {
    "en": "Rage",
    "source": "translated",
    "category": "resource",
-   "count": 55
+   "count": 54
   },
   "闪电抗性": {
    "en": "Lightning Resistance",
@@ -583,6 +583,13 @@
    "en": "Fire DMG",
    "source": "game_db",
    "text_id": 61834,
+   "category": "damage",
+   "count": 52
+  },
+  "物理伤害": {
+   "en": "Physical DMG",
+   "source": "game_db",
+   "text_id": 61830,
    "category": "damage",
    "count": 52
   },
@@ -621,12 +628,12 @@
    "category": "stat",
    "count": 49
   },
-  "物理伤害": {
-   "en": "Physical DMG",
+  "CD减少": {
+   "en": "CD Reduction",
    "source": "game_db",
-   "text_id": 61830,
-   "category": "damage",
-   "count": 49
+   "text_id": 54025,
+   "category": "stat",
+   "count": 47
   },
   "冰冻": {
    "en": "Freeze",
@@ -635,24 +642,17 @@
    "category": "in_text",
    "count": 47
   },
-  "CD减少": {
-   "en": "CD Reduction",
-   "source": "game_db",
-   "text_id": 54025,
+  "攻速": {
+   "en": "Attack Speed",
+   "source": "translated",
+   "note": "short for 攻击速度",
    "category": "stat",
-   "count": 46
+   "count": 47
   },
   "受到冰冻时间减少": {
    "en": "Reduce Freeze Taken",
    "source": "game_db",
    "text_id": 1950,
-   "category": "stat",
-   "count": 46
-  },
-  "攻速": {
-   "en": "Attack Speed",
-   "source": "translated",
-   "note": "short for 攻击速度",
    "category": "stat",
    "count": 46
   },
@@ -684,19 +684,19 @@
    "category": "stat",
    "count": 43
   },
+  "无敌": {
+   "en": "Invincible",
+   "source": "game_db",
+   "text_id": 8019,
+   "category": "in_text",
+   "count": 42
+  },
   "法术伤害增幅": {
    "en": "Spell Damage Boost",
    "source": "game_db",
    "text_id": 2778,
    "category": "stat",
    "count": 42
-  },
-  "无敌": {
-   "en": "Invincible",
-   "source": "game_db",
-   "text_id": 8019,
-   "category": "in_text",
-   "count": 41
   },
   "技能冷却": {
    "en": "Skill Cooldown",
@@ -764,6 +764,13 @@
    "category": "in_text",
    "count": 28
   },
+  "勇猛": {
+   "en": "Bravery",
+   "source": "game_db",
+   "text_id": 83602,
+   "category": "in_text",
+   "count": 28
+  },
   "驱散": {
    "en": "dispel",
    "source": "translated",
@@ -799,13 +806,6 @@
    "category": "source",
    "count": 27
   },
-  "勇猛": {
-   "en": "Bravery",
-   "source": "game_db",
-   "text_id": 83602,
-   "category": "in_text",
-   "count": 26
-  },
   "嘲讽": {
    "en": "Taunt",
    "source": "game_db",
@@ -833,6 +833,12 @@
    "text_id": 83604,
    "category": "in_text",
    "count": 25
+  },
+  "普攻伤害": {
+   "en": "Normal Attack DMG",
+   "source": "translated",
+   "category": "damage",
+   "count": 23
   },
   "法术伤害": {
    "en": "Spell DMG",
@@ -889,12 +895,6 @@
    "category": "in_text",
    "count": 22
   },
-  "普攻伤害": {
-   "en": "Normal Attack DMG",
-   "source": "translated",
-   "category": "damage",
-   "count": 21
-  },
   "主符文": {
    "en": "Main Rune",
    "source": "game_db",
@@ -937,6 +937,13 @@
    "category": "in_text",
    "count": 19
   },
+  "物理": {
+   "en": "Physical",
+   "source": "game_db",
+   "text_id": 57012,
+   "category": "element",
+   "count": 19
+  },
   "冰霜": {
    "en": "Frost",
    "source": "game_db",
@@ -958,13 +965,6 @@
    "category": "element",
    "count": 18
   },
-  "物理": {
-   "en": "Physical",
-   "source": "game_db",
-   "text_id": 57012,
-   "category": "element",
-   "count": 18
-  },
   "全伤害减免": {
    "en": "Damage Reduction",
    "source": "game_db",
@@ -976,6 +976,13 @@
    "en": "Crit Dmg",
    "source": "game_db",
    "text_id": 55358,
+   "category": "in_text",
+   "count": 17
+  },
+  "沉默": {
+   "en": "Silence",
+   "source": "game_db",
+   "text_id": 64137,
    "category": "in_text",
    "count": 17
   },
@@ -1018,13 +1025,6 @@
    "en": "Excited",
    "source": "game_db",
    "text_id": 7987,
-   "category": "in_text",
-   "count": 15
-  },
-  "沉默": {
-   "en": "Silence",
-   "source": "game_db",
-   "text_id": 64137,
    "category": "in_text",
    "count": 15
   },
@@ -1186,13 +1186,6 @@
    "category": "in_text",
    "count": 10
   },
-  "帆船": {
-   "en": "Sailing",
-   "source": "translated",
-   "note": "game mode, as in the game's 追忆之帆 Paradox Sailing",
-   "category": "in_text",
-   "count": 10
-  },
   "忘却迷境-至冬宫殿通关": {
    "en": "Complete Winter Palace",
    "source": "game_db",
@@ -1283,17 +1276,17 @@
    "category": "in_text",
    "count": 8
   },
+  "帆船": {
+   "en": "Sailing",
+   "source": "translated",
+   "note": "game mode, as in the game's 追忆之帆 Paradox Sailing",
+   "category": "in_text",
+   "count": 8
+  },
   "指挥值": {
    "en": "Command Point",
    "source": "game_db",
    "text_id": 76974,
-   "category": "in_text",
-   "count": 8
-  },
-  "旅途": {
-   "en": "Journey",
-   "source": "translated",
-   "note": "game mode, as in the game's 旅途故事 Journey Story",
    "category": "in_text",
    "count": 8
   },
@@ -1332,6 +1325,12 @@
    "category": "stat",
    "count": 7
   },
+  "刺杀战格": {
+   "en": "Assassin battle grid",
+   "source": "translated",
+   "category": "battle_grid",
+   "count": 7
+  },
   "基础": {
    "en": "Basic",
    "source": "game_db",
@@ -1352,6 +1351,13 @@
    "category": "source",
    "count": 7
   },
+  "物理穿透": {
+   "en": "Physical Penetration",
+   "source": "game_db",
+   "text_id": 54054,
+   "category": "stat",
+   "count": 7
+  },
   "血阶": {
    "en": "Sanguine",
    "source": "game_db",
@@ -1364,6 +1370,13 @@
    "source": "game_db",
    "text_id": 58487,
    "category": "rune_type",
+   "count": 7
+  },
+  "野兽血裔": {
+   "en": "Beast Blood",
+   "source": "game_db",
+   "text_id": 59866,
+   "category": "profile",
    "count": 7
   },
   "伤害": {
@@ -1380,6 +1393,13 @@
    "category": "battle_grid",
    "count": 6
   },
+  "旅途": {
+   "en": "Journey",
+   "source": "translated",
+   "note": "game mode, as in the game's 旅途故事 Journey Story",
+   "category": "in_text",
+   "count": 6
+  },
   "普攻暴击抗性": {
    "en": "Crit Resistance (Attack)",
    "source": "game_db",
@@ -1391,13 +1411,6 @@
    "en": "Block Value",
    "source": "game_db",
    "text_id": 2786,
-   "category": "stat",
-   "count": 6
-  },
-  "物理穿透": {
-   "en": "Physical Penetration",
-   "source": "game_db",
-   "text_id": 54054,
    "category": "stat",
    "count": 6
   },
@@ -1413,13 +1426,6 @@
    "source": "translated",
    "note": "pattern of the game's 精铸符文宝箱II",
    "category": "source",
-   "count": 6
-  },
-  "野兽血裔": {
-   "en": "Beast Blood",
-   "source": "game_db",
-   "text_id": 59866,
-   "category": "profile",
    "count": 6
   },
   "铸魂": {
@@ -1451,6 +1457,13 @@
    "source": "translated",
    "note": "守护 as in the game's tpl_typeDes 守护 Guard",
    "category": "battle_grid",
+   "count": 5
+  },
+  "法术护甲": {
+   "en": "Spell Armor",
+   "source": "game_db",
+   "text_id": 2788,
+   "category": "in_text",
    "count": 5
   },
   "神使": {
@@ -1539,6 +1552,13 @@
    "category": "source",
    "count": 4
   },
+  "易伤": {
+   "en": "Vulnerable",
+   "source": "game_db",
+   "text_id": 7992,
+   "category": "in_text",
+   "count": 4
+  },
   "未知": {
    "en": "Unknown",
    "source": "game_db",
@@ -1546,10 +1566,10 @@
    "category": "profile",
    "count": 4
   },
-  "法术护甲": {
-   "en": "Spell Armor",
+  "物理护甲": {
+   "en": "Physical Armor",
    "source": "game_db",
-   "text_id": 2788,
+   "text_id": 2787,
    "category": "in_text",
    "count": 4
   },
@@ -1557,6 +1577,13 @@
    "en": "Life Seed",
    "source": "game_db",
    "text_id": 75523,
+   "category": "in_text",
+   "count": 4
+  },
+  "破甲": {
+   "en": "Armour Break",
+   "source": "game_db",
+   "text_id": 73683,
    "category": "in_text",
    "count": 4
   },
@@ -1628,13 +1655,6 @@
    "category": "in_text",
    "count": 3
   },
-  "易伤": {
-   "en": "Vulnerable",
-   "source": "game_db",
-   "text_id": 7992,
-   "category": "in_text",
-   "count": 3
-  },
   "普通商铺": {
    "en": "Market",
    "source": "game_db",
@@ -1663,24 +1683,10 @@
    "category": "in_text",
    "count": 3
   },
-  "物理护甲": {
-   "en": "Physical Armor",
-   "source": "game_db",
-   "text_id": 2787,
-   "category": "in_text",
-   "count": 3
-  },
   "电磁护盾": {
    "en": "Energy Shield",
    "source": "game_db",
    "text_id": 8006,
-   "category": "in_text",
-   "count": 3
-  },
-  "破甲": {
-   "en": "Armour Break",
-   "source": "game_db",
-   "text_id": 73683,
    "category": "in_text",
    "count": 3
   },
@@ -2186,11 +2192,6 @@
    "text_id": 1833,
    "category": "in_text",
    "count": 1
-  },
-  "刺杀战格": {
-   "en": "Assassin battle grid",
-   "category": "battle_grid",
-   "source": "translated"
   }
  }
 }

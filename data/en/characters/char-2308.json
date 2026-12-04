@@ -1231,6 +1231,16 @@
     "path": "profile.likes[3]",
     "zh": "伯戈涅",
     "en": "Bergogne"
+   },
+   {
+    "path": "skills[3].description",
+    "zh": "千霄月守",
+    "en": "Skymoon Warden"
+   },
+   {
+    "path": "runes.note",
+    "zh": "万象",
+    "en": "Myriad Forms"
    }
   ]
  }

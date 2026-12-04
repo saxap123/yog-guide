@@ -826,6 +826,13 @@
   ],
   "untranslated_lore": [
    "lore"
+  ],
+  "unofficial_names": [
+   {
+    "path": "black_stones.note",
+    "zh": "金币跃迁",
+    "en": "Gold Coin Leap"
+   }
   ]
  }
 }

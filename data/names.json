@@ -20,10 +20,10 @@
    },
    "gear": {
     "total": 355,
-    "game_db": 338,
+    "game_db": 339,
     "unverified": 14,
     "publisher": 1,
-    "translated": 2
+    "translated": 1
    },
    "relics": {
     "total": 60,
@@ -77,8 +77,10 @@
    "en": "Dreambound Wanderer",
    "game_id": null,
    "source": "publisher",
-   "status": "verified",
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/"
+   "status": "unofficial",
+   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
+   "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"
   },
   "传承之龙": {
    "en": "Legendary Dragon",
@@ -181,7 +183,7 @@
    "game_id": null,
    "source": null,
    "status": "unverified",
-   "note": "not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月2日)"
+   "note": "not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
   },
   "唤霜海灵": {
    "en": "Marine Rime",
@@ -1351,6 +1353,161 @@
     "黑衫刃影"
    ]
   },
+  "抽刀断水": {
+   "en": "Water-Cleaving Draw",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "剑道争锋": {
+   "en": "Duel of Blades",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "大音希声": {
+   "en": "Silent Thunder",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "势如破竹": {
+   "en": "Unstoppable Momentum",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "后发制人": {
+   "en": "Opportune Counter",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "飞鸿踏雪": {
+   "en": "Footprints in Snow",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人"
+   ],
+   "unofficial": true
+  },
+  "赤诚": {
+   "en": "Sincerity",
+   "game_id": null,
+   "source": "translated",
+   "status": "unofficial",
+   "characters": [
+    "云梦归人",
+    "司正天座"
+   ],
+   "unofficial": true
+  },
+  "恃强凌弱": {
+   "en": "Bully",
+   "game_id": "40019",
+   "text_id": 2255,
+   "table": "tpl_heroSkill",
+   "source": "game_db",
+   "characters": [
+    "云梦归人",
+    "圣翼降临",
+    "夺魂之镰",
+    "妖刀",
+    "婆娑轮舞",
+    "审判使者",
+    "封魔利爪",
+    "拂光破雪",
+    "璨然银龙",
+    "绞刃流火",
+    "绯红荆棘",
+    "长夜之影"
+   ]
+  },
+  "致命伏击": {
+   "en": "Lethal Ambush",
+   "game_id": "40020",
+   "text_id": 2256,
+   "table": "tpl_heroSkill",
+   "source": "game_db",
+   "characters": [
+    "云梦归人",
+    "圣翼降临",
+    "夺魂之镰",
+    "妖刀",
+    "婆娑轮舞",
+    "审判使者",
+    "封魔利爪",
+    "拂光破雪",
+    "璨然银龙",
+    "绞刃流火",
+    "绯红荆棘",
+    "长夜之影"
+   ]
+  },
+  "暗影斗篷": {
+   "en": "Cloak of Shadows",
+   "game_id": "40022",
+   "text_id": 2258,
+   "table": "tpl_heroSkill",
+   "source": "game_db",
+   "characters": [
+    "云梦归人",
+    "圣翼降临",
+    "夺魂之镰",
+    "妖刀",
+    "婆娑轮舞",
+    "审判使者",
+    "封魔利爪",
+    "拂光破雪",
+    "璨然银龙",
+    "绞刃流火",
+    "绯红荆棘",
+    "长夜之影"
+   ]
+  },
+  "影遁": {
+   "en": "Shadowmeld",
+   "game_id": "40025",
+   "text_id": 54717,
+   "table": "tpl_heroSkill",
+   "source": "game_db",
+   "characters": [
+    "云梦归人",
+    "圣翼降临",
+    "夺魂之镰",
+    "妖刀",
+    "婆娑轮舞",
+    "审判使者",
+    "封魔利爪",
+    "拂光破雪",
+    "璨然银龙",
+    "绞刃流火",
+    "绯红荆棘",
+    "长夜之影"
+   ]
+  },
   "冰驰冲击": {
    "en": "Frosty Dash",
    "game_id": "7030",
@@ -2039,16 +2196,6 @@
     "司正天座"
    ]
   },
-  "赤诚": {
-   "en": "Sincerity",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人",
-    "司正天座"
-   ]
-  },
   "振奋光环": {
    "en": "Motivating Aura",
    "game_id": "40016",
@@ -2247,90 +2394,6 @@
    "source": "game_db",
    "characters": [
     "圣翼降临"
-   ]
-  },
-  "恃强凌弱": {
-   "en": "Bully",
-   "game_id": "40019",
-   "text_id": 2255,
-   "table": "tpl_heroSkill",
-   "source": "game_db",
-   "characters": [
-    "云梦归人",
-    "圣翼降临",
-    "夺魂之镰",
-    "妖刀",
-    "婆娑轮舞",
-    "审判使者",
-    "封魔利爪",
-    "拂光破雪",
-    "璨然银龙",
-    "绞刃流火",
-    "绯红荆棘",
-    "长夜之影"
-   ]
-  },
-  "致命伏击": {
-   "en": "Lethal Ambush",
-   "game_id": "40020",
-   "text_id": 2256,
-   "table": "tpl_heroSkill",
-   "source": "game_db",
-   "characters": [
-    "云梦归人",
-    "圣翼降临",
-    "夺魂之镰",
-    "妖刀",
-    "婆娑轮舞",
-    "审判使者",
-    "封魔利爪",
-    "拂光破雪",
-    "璨然银龙",
-    "绞刃流火",
-    "绯红荆棘",
-    "长夜之影"
-   ]
-  },
-  "暗影斗篷": {
-   "en": "Cloak of Shadows",
-   "game_id": "40022",
-   "text_id": 2258,
-   "table": "tpl_heroSkill",
-   "source": "game_db",
-   "characters": [
-    "云梦归人",
-    "圣翼降临",
-    "夺魂之镰",
-    "妖刀",
-    "婆娑轮舞",
-    "审判使者",
-    "封魔利爪",
-    "拂光破雪",
-    "璨然银龙",
-    "绞刃流火",
-    "绯红荆棘",
-    "长夜之影"
-   ]
-  },
-  "影遁": {
-   "en": "Shadowmeld",
-   "game_id": "40025",
-   "text_id": 54717,
-   "table": "tpl_heroSkill",
-   "source": "game_db",
-   "characters": [
-    "云梦归人",
-    "圣翼降临",
-    "夺魂之镰",
-    "妖刀",
-    "婆娑轮舞",
-    "审判使者",
-    "封魔利爪",
-    "拂光破雪",
-    "璨然银龙",
-    "绞刃流火",
-    "绯红荆棘",
-    "长夜之影"
    ]
   },
   "泼墨绘彩": {
@@ -6379,60 +6442,6 @@
    "characters": [
     "黑衫刃影"
    ]
-  },
-  "抽刀断水": {
-   "en": "Water-Cleaving Draw",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
-  },
-  "剑道争锋": {
-   "en": "Duel of Blades",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
-  },
-  "大音希声": {
-   "en": "Silent Thunder",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
-  },
-  "势如破竹": {
-   "en": "Unstoppable Momentum",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
-  },
-  "后发制人": {
-   "en": "Opportune Counter",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
-  },
-  "飞鸿踏雪": {
-   "en": "Footprints in Snow",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
-   "characters": [
-    "云梦归人"
-   ]
   }
  },
  "gear": {
@@ -7266,9 +7275,11 @@
    "en": "Daybreak",
    "game_id": null,
    "source": "publisher",
-   "status": "verified",
+   "status": "unofficial",
    "in_wiki_gear": false,
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/"
+   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
+   "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"
   },
   "指路吊坠": {
    "en": "Spiral Guide",
@@ -8204,8 +8215,9 @@
    "en": "Sacred Wisdom Gauntlets",
    "game_id": null,
    "source": "translated",
-   "status": "translated",
-   "in_wiki_gear": false
+   "status": "unofficial",
+   "in_wiki_gear": false,
+   "unofficial": true
   },
   "祭仪羽冠": {
    "en": "Ritual Feather Crown",
@@ -8561,10 +8573,11 @@
    "in_wiki_gear": true
   },
   "蔷薇之心": {
-   "en": "Heart of the Rose",
-   "game_id": null,
-   "source": "translated",
-   "status": "translated",
+   "en": "Fleur Coeur",
+   "game_id": "2038",
+   "text_id": 55367,
+   "table": "tpl_sc_equipment",
+   "source": "game_db",
    "in_wiki_gear": false
   },
   "薄暮幽寂影手": {
@@ -9678,8 +9691,10 @@
    "en": "Dew Turns to Frost",
    "game_id": null,
    "source": "publisher",
-   "status": "verified",
-   "source_url": "https://steamcommunity.com/app/1097430/allnews/"
+   "status": "unofficial",
+   "source_url": "https://steamcommunity.com/app/1097430/allnews/",
+   "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"
   },
   "神龙之吟": {
    "en": "Song of the Divine Dragon",

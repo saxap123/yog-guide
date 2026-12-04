@@ -281,10 +281,24 @@
      }
     },
     "蔷薇之心": {
-     "reason": "nowhere",
-     "game_id": null,
+     "reason": "game_only",
+     "game_id": "2038",
      "possible_match": null,
-     "game": null,
+     "game": {
+      "refs": [
+       {
+        "table": "tpl_sc_equipment",
+        "row": "equip",
+        "game_id": "2038",
+        "field": "name",
+        "text_id": 55367,
+        "type": "4"
+       }
+      ],
+      "text_ids": [
+       55367
+      ]
+     },
      "wiki_lookup": {
       "title_found": true,
       "page": "蔷薇之心",
@@ -319,10 +333,24 @@
      }
     },
     "神圣智手": {
-     "reason": "nowhere",
-     "game_id": null,
+     "reason": "game_only",
+     "game_id": "902",
      "possible_match": null,
-     "game": null,
+     "game": {
+      "refs": [
+       {
+        "table": "tpl_sc_index_equipment",
+        "row": "index",
+        "game_id": "902",
+        "field": "name",
+        "text_id": null,
+        "type": null
+       }
+      ],
+      "text_ids": [
+       82552
+      ]
+     },
      "wiki_lookup": {
       "title_found": false,
       "page": null,

@@ -7,7 +7,7 @@
   "scripts": {
     "data": "node scripts/prepare-data.ts",
     "images": "node scripts/prepare-images.ts",
-    "dev": "node scripts/prepare-data.ts && node scripts/prepare-images.ts && vite",
+    "dev": "node scripts/prepare-guide-images.ts && node scripts/prepare-data.ts && node scripts/prepare-images.ts && vite",
     "build": "node scripts/build.ts",
     "build:icons": "node scripts/build.ts --images=icons",
     "build:full": "node scripts/build.ts --images=full",

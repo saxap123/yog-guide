@@ -968,7 +968,7 @@
      {
       "path": "character",
       "zh": "司正天座",
-      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月2日)"
+      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
      }
     ],
     "untranslated_lore": null
@@ -1922,7 +1922,7 @@
      {
       "path": "character",
       "zh": "司正天座",
-      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月2日)"
+      "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
      }
     ],
     "untranslated_lore": null
@@ -2185,7 +2185,14 @@
      }
     },
     "missing": null,
-    "untranslated_lore": null
+    "untranslated_lore": null,
+    "unofficial_names": [
+     {
+      "path": "note",
+      "zh": "生命跃升",
+      "en": "Life Surge"
+     }
+    ]
    }
   },
   {
@@ -2237,7 +2244,14 @@
      }
     },
     "missing": null,
-    "untranslated_lore": null
+    "untranslated_lore": null,
+    "unofficial_names": [
+     {
+      "path": "note",
+      "zh": "高岭",
+      "en": "Highland"
+     }
+    ]
    }
   },
   {
@@ -2445,7 +2459,14 @@
      }
     },
     "missing": null,
-    "untranslated_lore": null
+    "untranslated_lore": null,
+    "unofficial_names": [
+     {
+      "path": "note",
+      "zh": "天使",
+      "en": "Angel"
+     }
+    ]
    }
   },
   {
@@ -2601,7 +2622,14 @@
      }
     },
     "missing": null,
-    "untranslated_lore": null
+    "untranslated_lore": null,
+    "unofficial_names": [
+     {
+      "path": "note",
+      "zh": "天使",
+      "en": "Angel"
+     }
+    ]
    }
   },
   {
@@ -2679,7 +2707,14 @@
      }
     },
     "missing": null,
-    "untranslated_lore": null
+    "untranslated_lore": null,
+    "unofficial_names": [
+     {
+      "path": "note",
+      "zh": "高岭",
+      "en": "Highland"
+     }
+    ]
    }
   },
   {

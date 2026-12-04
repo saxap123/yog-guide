@@ -2,10 +2,10 @@
  "kind": "gear_item",
  "license": "CC BY-NC-SA 4.0",
  "source": "BWIKI 依盖之书 https://wiki.biligame.com/bookofyog/",
- "count": 339,
+ "count": 340,
  "language": "en",
  "translation": "see data/names.json, data/glossary.json, translate/README.md",
- "game_only_items": 98,
+ "game_only_items": 99,
  "game_only_note": "items with source game_db are named in wiki builds but have no wiki page; data from the game files dated 2026-09-22 (no source_url/revid). Their skill value ranges use the wiki format, which equals the wiki text for 75 of 159 wiki items checked (the others differ in wording, typos or fixed values on the wiki).",
  "items": [
   {
@@ -24189,6 +24189,55 @@
     "name_zh": "萧瑟鸣锋",
     "sources": {
      "glossary": 1
+    },
+    "text_sources": null,
+    "missing": null,
+    "untranslated_lore": null
+   }
+  },
+  {
+   "id": "gear-game-2038",
+   "name": "Fleur Coeur",
+   "name_zh": "蔷薇之心",
+   "page_title": null,
+   "slot": "Ring",
+   "slot_zh": "戒指",
+   "quality": "Mythic",
+   "quality_zh": "神话",
+   "max_level": 400,
+   "skill": "Alanah's Ult [Lifebloom]'s buff duration is increased to 8 seconds, and it also increases the physical damage done by 25%-35%",
+   "skill_zh": "深庭玫瑰的战技【生命绽放】提供的攻速加成持续时间延长至8秒，并且还会额外增加目标(25.00%-35.00%)的物理伤害增幅。",
+   "game": {
+    "table": "tpl_sc_equipment",
+    "game_id": "2038",
+    "name_text_id": 55367,
+    "type": "4",
+    "quality": "10",
+    "equipmentGrade": "4|6|8|10",
+    "skill_affixes": [
+     {
+      "affix_id": "5120045",
+      "affix_name": "技能-戒指-蔷薇之心",
+      "text_id": 55407,
+      "min": "0.25",
+      "max": "0.35",
+      "percent": true
+     }
+    ],
+    "snapshot": "2026-09-22"
+   },
+   "used_in": [
+    "司正天座 / 蹲 / 戒指"
+   ],
+   "source": "game_db",
+   "notes": [
+    "skill values rendered from affix min_1/max_1 in the wiki's '(a%-b%)' format",
+    "stats (basic/prefix/suffix affixes) are random rolls in the game tables and are not listed"
+   ],
+   "i18n": {
+    "name_zh": "蔷薇之心",
+    "sources": {
+     "glossary": 2
     },
     "text_sources": null,
     "missing": null,

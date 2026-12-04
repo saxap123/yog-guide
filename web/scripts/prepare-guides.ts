@@ -5,6 +5,9 @@ import type { GuideArticle, GuideData, GuideName, GuideScreenshot } from "../src
 
 interface NameEntry {
   en?: string | null;
+  source?: string;
+  note?: string;
+  unofficial?: boolean;
 }
 
 interface CatalogEntry {
@@ -13,9 +16,10 @@ interface CatalogEntry {
   name_zh?: string;
 }
 
-interface ScreenshotSource extends Omit<GuideScreenshot, "src" | "source" | "notes"> {
+interface ScreenshotSource extends Omit<GuideScreenshot, "src" | "source" | "credit" | "notes"> {
   file: string;
   wikiFile: string;
+  wikiPage: string;
   notes: string[];
 }
 
@@ -58,11 +62,13 @@ export function prepareGuides(
     const match = matches.length === 1 ? matches[0] : undefined;
     const id = match?.id;
     const english = match?.name ?? en;
+    const entry = names[kind][title];
     return {
       text: english ?? title,
       zh: title,
       href: id ? `#/${routes[kind]}/${encodeURIComponent(id)}` : wikiUrl(title),
       icon: showIcon && id && kind !== "factions" ? { kind, id } : undefined,
+      unofficial: entry?.unofficial && english === entry.en ? { note: entry.note ?? "", kind: entry.source ?? "" } : undefined,
     };
   }
 
@@ -91,10 +97,19 @@ export function prepareGuides(
       sections: guide.sections.map(({ title, items, showIcons, screenshots }) => ({
         title,
         items: items.map((item) => paragraph(item, showIcons)),
-        screenshots: screenshots?.map(({ file, wikiFile, notes, ...image }) => {
+        screenshots: screenshots?.map(({ file, wikiFile, wikiPage, notes, ...image }) => {
+          // downloaded from the wiki by scripts/prepare-guide-images.ts; without it the figure keeps its
+          // caption, credit and wiki link
           const src = `guide-images/${guide.id}/${file}`;
-          if (!fs.existsSync(path.join(root, "web/public", src))) throw new Error(`Missing guide screenshot: ${src}`);
-          return { ...image, src, source: `${wikiUrl("文件")}:${encodeURIComponent(wikiFile)}`, notes: notes.map((note) => paragraph(note)) };
+          const page = source.wiki[wikiPage];
+          if (!page?.revid) throw new Error(`Missing wiki revision for screenshot source: ${wikiPage}`);
+          return {
+            ...image,
+            src: fs.existsSync(path.join(root, "web/public", src)) ? src : undefined,
+            source: `${wikiUrl("文件")}:${encodeURIComponent(wikiFile)}`,
+            credit: { page: wikiPage, author: page.author, href: `${wikiUrl("index.php")}?oldid=${page.revid}` },
+            notes: notes.map((note) => paragraph(note)),
+          };
         }),
       })),
       sources: guide.sources.map((title) => {

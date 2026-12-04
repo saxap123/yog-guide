@@ -5,9 +5,9 @@ Game files are read only; output is WebP in `web/public/img/` (git-ignored). Gam
 
 | kind | records | game id + icon name | image file found |
 |---|---|---|---|
-| characters | 76 | 75 | 75 |
+| characters | 77 | 75 | 75 |
 | gear | 340 | 330 | 330 |
-| relics | 60 | 59 | 59 |
+| relics | 60 | 58 | 58 |
 | runes | 27 | 27 | 27 |
 | black stones (黑石) | 18 | 18 | 18 |
 
@@ -15,11 +15,12 @@ Characters: avatar = `heroicons/square_<id>` (300×196 head crop, cut to a squar
 
 Quality frames: `01.title/ui_common_物品品质底板.png` (plate) + `ui_common_物品品质边框.png` (border), cells Epic 3, Legend 4, Mythic 6, Eternal 7, Archaic 8. The strips are in grade order; Archaic is the last cell by that order only (the game texts give 太古 no colour). Items without a quality (runes, black stones, game-only gear without a fixed quality) keep a neutral CSS frame.
 
-## Without an image: characters (1)
+## Without an image: characters (2)
 
 | record | game id | icon name | why |
 |---|---|---|---|
 | — (司正天座) | — | — | no game id in data/names.json (name not in the game files) |
+| Dreambound Wanderer (云梦归人) | — | — | no game id in data/names.json (name not in the game files) |
 
 ## Without an image: gear (10)
 
@@ -36,11 +37,12 @@ Quality frames: `01.title/ui_common_物品品质底板.png` (plate) + `ui_common
 | — (逆厄辉焕光手) | — | — | no game id in data/names.json (name not in the game files) |
 | — (饮雪骨冠) | — | — | no game id in data/names.json (name not in the game files) |
 
-## Without an image: relics (1)
+## Without an image: relics (2)
 
 | record | game id | icon name | why |
 |---|---|---|---|
 | — (天律奥典) | — | — | no game id in data/names.json (name not in the game files) |
+| Dew Turns to Frost (白露为霜) | — | — | no game id in data/names.json (name not in the game files) |
 
 ## Shared icon: runes (7)
 

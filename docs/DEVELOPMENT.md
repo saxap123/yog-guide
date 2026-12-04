@@ -160,7 +160,9 @@ python -m unittest discover -s tests -v
 - **Names** (`data/names.json`): characters, skills, gear, relics, runes, 黑石, 阵线. Chinese
   name → game table row (`title_id` / `name_id`) → dictionary English, `source: "game_db"`,
   `game_id`, `text_id`. `translate/manual/names.json` supplies publisher names and translations
-  when the snapshot has no match. Other names have `en: null`, `status: "unverified"` (+ `possible_match`,
+  when the snapshot has no match; translations, and publisher names without a link to the specific
+  announcement (`"unofficial": true`), get `unofficial: true` in names.json and the "unofficial name" mark
+  on the site. Other names have `en: null`, `status: "unverified"` (+ `possible_match`,
   never applied). Alias: 璨然银龙 is 燦然银龙 in the game. Black stones drop the game's
   `Gem·` prefix (kept in `en_game`); factions are the game's `X阵线` rows ("Resonance Front").
 - **Glossary** (`data/glossary.json`): stats, affixes, statuses, slots, qualities, elements,
@@ -244,10 +246,16 @@ Use `[[t:中文]]` for a glossary term, `[[g:名称]]` for gear, `[[c:名称]]` 
 and the English catalog. Use the Chinese wiki title as the key so links and labels follow the catalog.
 If an item has no English entry, its original Chinese name links to the wiki.
 
-Guide sections can list `screenshots` with the image filename, dimensions, wiki file name, alt text,
-and translated notes. Keep these images under `web/public/guide-images/<guide-id>/` so they are served
-in the offline build. The beginner guide includes the source screenshots by 夜月 with their original
-callouts and English captions.
+Guide sections can list `screenshots` with the image filename, dimensions, wiki file name (`wikiFile`),
+the wiki article it comes from (`wikiPage`, a key of `wiki` with its revision), alt text, and translated
+notes. The screenshots are game imagery and are never committed: `web/scripts/prepare-guide-images.ts`
+(first step of `npm run build`) resolves each `wikiFile` through the MediaWiki API (`prop=imageinfo`),
+checks the sha1, converts it to WebP and caches it in `data/raw/guides/images/` (git-ignored, with
+`index.json`: file URL, sha1, upload time), so a rebuild does not hit the wiki again. The site serves
+them from `web/public/guide-images/<guide-id>/` (git-ignored). If the wiki cannot be reached, the build
+still passes and the figure shows its caption, the credit and the wiki links without the image;
+`IMAGES=none` skips them. Every figure credits its article and author (新手起号 by 夜月, revision 8271)
+and links to the original file.
 
 Run `python scraper/fetch.py --guides-only` to fetch the listed sources with the existing batched
 MediaWiki client. The command caches wikitext and revisions in `data/raw/guides/` and reports revisions
@@ -278,7 +286,8 @@ python -m yog update --deploy   # the same, then publish web/dist to GitHub Page
   image manifest, into a fresh one-commit
   branch `gh-pages` and force-pushes it to `origin`. It refuses a `dist/` built with `IMAGES=full`. There is
   no GitHub Actions build. Extracting fresh game art requires `data/raw/game_db`.
-- Not in git (`.gitignore`): `data/raw/game_db`, `web/public/img`, `web/dist`, `web/src/generated`,
+- Not in git (`.gitignore`): `data/raw/game_db`, `data/raw/guides`, `web/public/img`,
+  `web/public/guide-images`, `web/dist`, `web/src/generated`,
   `translate/work`, `docs/screenshots` (they show game art), `node_modules`.
 - Runes whose own icon (`item_RuneStone_secondary_02_<N>`) is not in the game files show the generic rune
   stone icon `item_RuneStone_secondary_02` with the rune's name as a caption (listed in `docs/IMAGES_REPORT.md`).

@@ -664,6 +664,18 @@
   ],
   "untranslated_lore": [
    "lore"
+  ],
+  "unofficial_names": [
+   {
+    "path": "blood_ranks.ranks[1].text",
+    "zh": "焰影劫",
+    "en": "Flame Shadow Calamity"
+   },
+   {
+    "path": "blood_ranks.ranks[2].text",
+    "zh": "焰影劫",
+    "en": "Flame Shadow Calamity"
+   }
   ]
  }
 }

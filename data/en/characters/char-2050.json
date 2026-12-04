@@ -813,6 +813,16 @@
     "path": "profile.likes[0]",
     "zh": "啾啾",
     "en": "Chuchu"
+   },
+   {
+    "path": "runes.note",
+    "zh": "观海",
+    "en": "Guanhai"
+   },
+   {
+    "path": "runes.note",
+    "zh": "水金",
+    "en": "Shuijin"
    }
   ]
  }

@@ -319,9 +319,12 @@ def apply_manual_names(names):
         for zh, fallback in entries.items():
             entry = names[category].get(zh)
             if entry is not None and entry.get("en") is None:
-                entry.update(fallback, status="verified" if fallback["source"] == "publisher" else "translated")
                 for key in ("note", "possible_match", "dictionary_only"):
                     entry.pop(key, None)
+                # translated names and publisher names without a specific announcement are unofficial
+                unofficial = fallback["source"] == "translated" or fallback.get("unofficial", False)
+                entry.update(fallback, unofficial=unofficial,
+                             status="unofficial" if unofficial else "verified")
     counts = {}
     for k, d in names.items():
         counts[k] = {"total": len(d), "game_db": 0, "unverified": 0}

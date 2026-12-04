@@ -933,9 +933,29 @@
   ],
   "unofficial_names": [
    {
+    "path": "skills[3].description",
+    "zh": "暗星牵引",
+    "en": "Dark Star Pull"
+   },
+   {
+    "path": "skills[3].description",
+    "zh": "暗星牵引",
+    "en": "Dark Star Pull"
+   },
+   {
     "path": "runes.main[6].name",
     "zh": "锻钢",
     "en": "Forged Steel"
+   },
+   {
+    "path": "runes.note",
+    "zh": "观海",
+    "en": "Guanhai"
+   },
+   {
+    "path": "runes.note",
+    "zh": "水金",
+    "en": "Shuijin"
    }
   ]
  }

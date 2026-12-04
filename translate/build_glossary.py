@@ -27,6 +27,7 @@ ROOT = gamedict.ROOT
 ZH = os.path.join(ROOT, "data", "zh")
 OUT = os.path.join(ROOT, "data", "glossary.json")
 MANUAL = os.path.join(ROOT, "translate", "manual", "glossary.json")
+GUIDES = os.path.join(ROOT, "translate", "manual", "guides.json")
 HAN = re.compile(r"[㐀-鿿]")
 
 FREE_TEXT_FIELDS = {
@@ -137,6 +138,20 @@ def name_set():
     return out
 
 
+def guide_terms():
+    """Terms the progression guides use: [[t:…]] tokens and keep-list slots (translate/manual/guides.json)."""
+    found: dict[str, Counter] = defaultdict(Counter)
+    if not os.path.exists(GUIDES):
+        return found
+    with open(GUIDES, encoding="utf-8") as f:
+        text = f.read()
+    for t in re.findall(r"\[\[t:([^\]]+)\]\]", text):
+        found[t]["in_text"] += 1
+    for row in json.loads(text).get("keep", []):
+        found[row["slot"]]["slot"] += 1
+    return found
+
+
 def build():
     gd = gamedict.get()
     if gd is None:
@@ -161,6 +176,11 @@ def build():
             n = blob.count(t)
             if n:
                 found[t][m.get("category", "in_text")] += n
+
+    # terms used only by the guides are kept too (counted in the guides)
+    for t, c in guide_terms().items():
+        if t not in found:
+            found[t] = c
 
     glossary, missing = {}, []
     for t in sorted(found, key=lambda x: (-sum(found[x].values()), x)):

@@ -52,6 +52,13 @@ export function noData(rec: Rec | null, path: string | null, extra?: string): st
   return `<span class="nodata"${tip}>No data yet</span>`;
 }
 
+/** An unofficial English name with its mark (Chinese and the note in the tooltip). */
+export function unofficialMark(u: { en: string; zh: string; note?: string; kind?: string }): string {
+  const what = u.kind === "publisher" ? "Unofficial name (no official source linked)" : "Unofficial name (our translation)";
+  const tip = `${what} · Chinese: ${u.zh}${u.note ? " · " + u.note : ""}`;
+  return `<span class="uo" ${tipAttr(tip)}>${esc(u.en)}<sup class="uo-tag">unofficial name</sup></span>`;
+}
+
 /** Text of a string with its unofficial names marked (Chinese in the tooltip). */
 export function richText(rec: Rec, path: string, s: string): string {
   const uo = rec._a.uo[path];
@@ -62,8 +69,7 @@ export function richText(rec: Rec, path: string, s: string): string {
     const i = s.indexOf(u.en, cur);
     if (i < 0) continue;
     out += esc(s.slice(cur, i));
-    const tip = `Unofficial name (our translation) · Chinese: ${u.zh}${u.note ? " · " + u.note : ""}`;
-    out += `<span class="uo" ${tipAttr(tip)}>${esc(u.en)}<sup class="uo-tag">unofficial name</sup></span>`;
+    out += unofficialMark(u);
     cur = i + u.en.length;
   }
   return out + esc(s.slice(cur));

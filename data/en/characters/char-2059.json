@@ -695,6 +695,13 @@
   ],
   "untranslated_lore": [
    "lore"
+  ],
+  "unofficial_names": [
+   {
+    "path": "blood_ranks.ranks[3].text",
+    "zh": "雷密耀空",
+    "en": "Thunderlit Sky"
+   }
   ]
  }
 }

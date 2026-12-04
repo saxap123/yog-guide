@@ -692,6 +692,16 @@
     "path": "profile.likes[3]",
     "zh": "伯戈涅",
     "en": "Bergogne"
+   },
+   {
+    "path": "runes.note",
+    "zh": "观海",
+    "en": "Guanhai"
+   },
+   {
+    "path": "runes.note",
+    "zh": "水金",
+    "en": "Shuijin"
    }
   ]
  }

@@ -1,6 +1,7 @@
 {
  "characters": {
-  "云梦归人": {"en": "Dreambound Wanderer", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/"}
+  "云梦归人": {"en": "Dreambound Wanderer", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"}
  },
  "skills": {
   "抽刀断水": {"en": "Water-Cleaving Draw", "source": "translated"},
@@ -12,11 +13,12 @@
   "赤诚": {"en": "Sincerity", "source": "translated"}
  },
  "gear": {
-  "拂晓": {"en": "Daybreak", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/"},
-  "蔷薇之心": {"en": "Heart of the Rose", "source": "translated"},
+  "拂晓": {"en": "Daybreak", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"},
   "神圣智手": {"en": "Sacred Wisdom Gauntlets", "source": "translated"}
  },
  "relics": {
-  "白露为霜": {"en": "Dew Turns to Frost", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/"}
+  "白露为霜": {"en": "Dew Turns to Frost", "source": "publisher", "source_url": "https://steamcommunity.com/app/1097430/allnews/", "unofficial": true,
+   "note": "spelling from publisher news; no specific announcement linked yet"}
  }
 }

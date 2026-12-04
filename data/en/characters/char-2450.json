@@ -245,7 +245,7 @@
     "Card": null,
     "Earrings": "Ring of Radiance",
     "Armor": "Armor of Cursed Orbs",
-    "Ring": "Heart of the Rose",
+    "Ring": "Fleur Coeur",
     "Belt": "Belt of Exocist",
     "Relic": "Eternal Flame",
     "Trousers": "Deathslumber Shorts",
@@ -264,7 +264,7 @@
     "任意太古装备": null,
     "辉耀之环": "gear-138",
     "法球咒铠": "gear-1686",
-    "蔷薇之心": null,
+    "蔷薇之心": "gear-game-2038",
     "圣职驱魔": "gear-1689",
     "活体火焰": "gear-1198",
     "死眠短裤": "gear-game-95033",
@@ -292,10 +292,24 @@
      }
     },
     "蔷薇之心": {
-     "reason": "nowhere",
-     "game_id": null,
+     "reason": "game_only",
+     "game_id": "2038",
      "possible_match": null,
-     "game": null,
+     "game": {
+      "refs": [
+       {
+        "table": "tpl_sc_equipment",
+        "row": "equip",
+        "game_id": "2038",
+        "field": "name",
+        "text_id": 55367,
+        "type": "4"
+       }
+      ],
+      "text_ids": [
+       55367
+      ]
+     },
      "wiki_lookup": {
       "title_found": true,
       "page": "蔷薇之心",
@@ -330,10 +344,24 @@
      }
     },
     "神圣智手": {
-     "reason": "nowhere",
-     "game_id": null,
+     "reason": "game_only",
+     "game_id": "902",
      "possible_match": null,
-     "game": null,
+     "game": {
+      "refs": [
+       {
+        "table": "tpl_sc_index_equipment",
+        "row": "index",
+        "game_id": "902",
+        "field": "name",
+        "text_id": null,
+        "type": null
+       }
+      ],
+      "text_ids": [
+       82552
+      ]
+     },
      "wiki_lookup": {
       "title_found": false,
       "page": null,
@@ -692,8 +720,8 @@
    "game_db": 13,
    "glossary": 78,
    "lore": 1,
-   "names": 34,
-   "translated": 40
+   "names": 35,
+   "translated": 39
   },
   "text_sources": {
    "note": {
@@ -789,7 +817,7 @@
    {
     "path": "name",
     "zh": "司正天座",
-    "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月2日)"
+    "reason": "names.json/characters: not in tpl_sc_hero (game files dated 2026-09-22; wiki release 2026年11月02日)"
    },
    {
     "path": "profile.real_name",
@@ -849,6 +877,53 @@
   ],
   "untranslated_lore": [
    "lore"
+  ],
+  "unofficial_names": [
+   {
+    "path": "skills[3].description",
+    "zh": "无垢之境",
+    "en": "Realm of Purity"
+   },
+   {
+    "path": "skills[5].description",
+    "zh": "昭如日月",
+    "en": "Bright as Sun and Moon"
+   },
+   {
+    "path": "skills[5].description",
+    "zh": "司正天座",
+    "en": "Celestial Magistrate"
+   },
+   {
+    "path": "skills[6].description",
+    "zh": "司正天座",
+    "en": "Celestial Magistrate"
+   },
+   {
+    "path": "blood_ranks.ranks[1].text",
+    "zh": "昭如日月",
+    "en": "Bright as Sun and Moon"
+   },
+   {
+    "path": "blood_ranks.ranks[5].text",
+    "zh": "司正天座",
+    "en": "Celestial Magistrate"
+   },
+   {
+    "path": "divinity.levels[2].effect",
+    "zh": "溯光",
+    "en": "Tracing Light"
+   },
+   {
+    "path": "divinity.levels[6].effect",
+    "zh": "无垢之境",
+    "en": "Realm of Purity"
+   },
+   {
+    "path": "divinity.levels[9].effect",
+    "zh": "昭如日月",
+    "en": "Bright as Sun and Moon"
+   }
   ]
  }
 }
