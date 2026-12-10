@@ -15,9 +15,10 @@ export interface GuideScreenshot {
   /** served image; missing when the wiki could not be reached at build time or IMAGES=none */
   src?: string;
   /** the wiki file page of the original image */
-  source: string;
+  source?: string;
   /** the wiki article the screenshot comes from, at the cited revision */
-  credit: { page: string; author?: string; href: string };
+  credit?: { page: string; author?: string; href: string };
+  community?: boolean;
   notes: GuideName[][];
 }
 
@@ -27,6 +28,8 @@ export interface GuideArticle {
   summary: string;
   sections: { title: string; items: GuideName[][]; screenshots?: GuideScreenshot[] }[];
   sources: { title: string; label: string; revid: number; date: string; interactive?: boolean; author?: string }[];
+  references?: { label: string; href: string }[];
+  communityCredit?: string;
   officialAnnouncements?: boolean;
 }
 

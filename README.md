@@ -12,8 +12,8 @@ gear, relic, rune, black stone and front (阵线) lists.
 - Each build is shown as a paper doll — hover or tap a slot for the item, its effects and alternatives.
 - Every line says where its English comes from: **official** (the game's own English), **translated**
   (our translation of the wiki), **wiki** (wiki data as written). Empty fields say «No data yet».
-- **Guides** covers new accounts, gear to lock before decomposition, monthly resources, upgrades,
-  farming, Fronts, PvP basics, and additional systems. The PvP guide links to the dated wiki rankings.
+- **Guides** covers new accounts, gear to lock before decomposition, equipment extraction, upgrades,
+  monthly resources, farming, Fronts, PvP basics, and additional systems. The PvP guide links to the dated wiki rankings.
 - PvP: one community guide; the PvP tier list is not shown.
 
 ## Sources

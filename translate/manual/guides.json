@@ -42,7 +42,7 @@
           "items": [
             "Chapter 1-6-4 offers [[g:聚能之铠]]. The wiki recommends it as a versatile early armor pick.",
             "Check [[g:战狂]] at 2-21-4, [[g:邪徒]] at 3-3-4, and [[g:妖精秘手]] at 3-6-4. The wiki lists other ways to obtain these pieces, with a resource cost.",
-            "The wiki flags [[g:夺魂之戒]] at 4-8-4 and [[g:蔷薇之心]] at 4-13-4. It lists a skin purchase as the alternative source if you miss the campaign reward."
+            "When the campaign reward offers a choice, pick [[g:夺魂之戒]] at 4-8-4 and [[g:蔷薇之心]] at 4-13-4. They improve Scarlett’s and Alanah’s skills, respectively. Check the contents again on Hard and Blacktide for extra copies. The wiki lists a skin purchase as the alternative if you miss a campaign pick."
           ]
         },
         {
@@ -176,16 +176,19 @@
     {
       "id": "gear-to-lock",
       "title": "Gear to Lock",
-      "summary": "Search the wiki’s decomposition keep list by English name, Chinese name, or slot.",
+      "summary": "Find gear to protect from decomposition, including Extraction donors and late-game equipment.",
       "sources": [
-        "分解装备"
+        "分解装备",
+        "萃取石图鉴"
       ],
+      "communityCredit": "Additional gear picks from oxskull on Discord. The fusion recommendations come from BWIKI.",
       "sections": [
         {
           "title": "Before bulk decomposition",
           "items": [
             "Lock the listed items in your inventory before running bulk decomposition. The wiki flags them for unique effects, such as [[t:物理强度]], [[t:法术强度]], [[t:全伤害类型减免]], [[t:技能冷却]], and [[t:吸血]], that can stay useful beyond the item’s level.",
-            "Keep uncertain Misty Mountains clear drops until you’ve checked their effects. The three-star flag marks items the wiki recommends fusing. Open the gear entry to see the effect and who uses it when that information is available."
+            "Keep uncertain Misty Mountains clear drops until you’ve checked their effects. The items at the top are the wiki’s three-star fusion recommendations. Open the gear entry to see its effects and suggested users when available.",
+            "Keep eligible donors even after you replace them. [[a:extraction]] explains which skills to move onto higher-level bases and which pieces to keep for their own effects or set bonuses."
           ]
         }
       ]
@@ -234,7 +237,8 @@
           "items": [
             "A blueprint unlocks a forging recipe. Forging earns experience toward blueprint choices. The wiki says one blueprint can contribute up to 200 experience and that lineup [[t:幸运]] affects the quality roll.",
             "Pick a base worth keeping before using rare modification materials. For gear whose effect improves with fusion, the wiki suggests fusing same-name, same-quality feeder copies into a level-capped base. The feeder copies do not need to share the base’s level cap.",
-            "Plan your target prefixes and suffixes before rerolling. Save scarce [[t:神话]]-tier materials for pieces you expect to keep, and check the affix ranges and exclusions shown in the modification screen."
+            "Plan your target prefixes and suffixes before rerolling. Save scarce [[t:神话]]-tier materials for pieces you expect to keep, and check the affix ranges and exclusions shown in the modification screen.",
+            "For equipment skills, see [[a:extraction]]. Keep a useful donor while you choose a Journey or Otherrealm base with an eligible Skillstone slot."
           ]
         },
         {
@@ -249,6 +253,87 @@
           "items": [
             "Eligible Black Stones come from deeper Misty Mountains floors. The wiki recommends starting with +3 on several good stones, then committing more shards to exceptional rolls. Its examples pair [[t:魔力]] with [[t:法术强度]] or [[t:力量]] with [[t:物理强度]], and prioritize [[t:体质]] for tanks.",
             "Enhancement raises a random eligible stat. Check the stone’s quality, existing stats, and the cost of the next upgrade before spending shards."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extraction",
+      "title": "Equipment Extraction",
+      "summary": "Move useful equipment skills onto Journey and Otherrealm gear, with donor picks by slot and role.",
+      "sources": ["萃取石图鉴", "技能石图鉴", "混沌利刃", "分解装备", "黑话解读", "附魔"],
+      "references": [
+        { "label": "Official Equipment Extraction patch notes", "href": "https://store.steampowered.com/news/app/1097430/view/3905246507016700634" }
+      ],
+      "communityCredit": "Build recommendations and item screenshots supplied by oxskull on Discord.",
+      "sections": [
+        {
+          "title": "How to extract and embed a skill",
+          "items": [
+            "Pick a base with the stats or set bonus you need and check for a Skillstone slot. Many Journey Story and Otherrealm (Otherworld) drops have no built-in skill. A good base can inherit the effect that made an older item worth wearing.",
+            "In the Workshop, use an Extraction Stone on an eligible donor to make a Skillstone. Embed it into a compatible item of the same equipment slot, such as a weapon skill into a weapon. Check the donor’s skill roll, the preview and the target slot before confirming. The stone carries the equipment skill. The base supplies the stats, affixes and set bonus.",
+            "BWIKI’s Extraction Stone catalog covers weapons, helmets, armor, necklaces, rings, belts, relics and trousers. Its separate Skillstone catalog covers off-hands, emblems, handguards and boots. Those slot-specific stones can come in multiple qualities. Check the live Workshop if an older item page and the catalog give different eligibility information.",
+            "Use [[a:gear-to-lock]] to protect donors and fusion copies while you farm. The picks below are community starting points. Choose the effect that addresses the unit’s damage type, attack pattern or team role."
+          ]
+        },
+        {
+          "title": "Weapons, armor and helmets",
+          "showIcons": true,
+          "items": [
+            "Weapon. Start with [[e:屠灭]] when the unit lands regular attacks. Its hits slow the target and speed up the wearer, stacking up to five times, and it deals more damage to enemies below half health. BWIKI lists it for [[g:混沌利刃]] and also lists [[e:狂热征伐]] for builds that actively dispel debuffs.",
+            "Armor. [[e:聚能之铠]] restores Rage as you deal damage, making it a flexible pick for units that benefit from more frequent ultimates. For an attack-speed Assassin, the contributor suggested a Dracula-style armor. BWIKI’s [[e:嗜血长袍]] is an attack-speed and Life Steal alternative with a substantial damage-taken penalty. Check the exact donor and roll in game.",
+            "Helmet. [[e:极限法帽]] boosts damage at the cost of natural Rage recovery. For PvP, [[e:重装头盔]] improves an existing Barricade and extends it by one second. [[e:蛮族面具]] gives temporary invulnerability on a fatal hit when the wearer is the last ally alive."
+          ],
+          "screenshots": [
+            { "file": "euthanos.webp", "community": true, "title": "Euthanos", "alt": "Euthanos tooltip showing the stacking attack-speed effect and bonus damage below half health", "width": 267, "height": 384, "notes": ["Weapon donor for builds that land regular attacks."] },
+            { "file": "hide-barbarian-headguard.webp", "community": true, "title": "Hide Barbarian Headguard", "alt": "Hide Barbarian Headguard tooltip showing the last-survivor invulnerability condition", "width": 273, "height": 384, "notes": ["Last-survivor helmet effect. Use Azure Pendant if the goal is to gain Barricade."] }
+          ]
+        },
+        {
+          "title": "Trousers, necklaces and rings",
+          "showIcons": true,
+          "items": [
+            "Trousers. [[e:元素大师之裤]] boosts Fire, Frost and Lightning damage and reduces skill cooldowns. [[e:戏谑者裤腿]] is the usual physical DPS suggestion when the wearer can stay at full HP, where it boosts damage and healing received.",
+            "Necklace. [[e:咒石项链]] gives Glass Cannon to a DPS that lacks it, increasing both damage dealt and damage taken. [[e:蔚蓝吊坠]] supplies Barricade to a support that lacks it. A Guardian with Barricade can consider [[e:赌徒吊坠]] for Regroup, a self-heal when critically hit. BWIKI lists duplicate copies of the corresponding character skill as non-stacking.",
+            "Ring. [[e:猩红秘戒]] gives up to 12% Skill Crit and disables Life Steal healing. [[e:皎月之戒]] stuns after repeated normal hits and suits fast attackers. [[e:阳炎之指]] supplies Ignition for a Fire team. [[e:许诺之戒]] increases the chance to revive and restores full HP when revival triggers."
+          ]
+        },
+        {
+          "title": "Belts and relics",
+          "showIcons": true,
+          "items": [
+            "Belt. [[e:狂猎之腰]] gives Physical damage, Accuracy and Spell Damage Reduction. [[e:邪徒]] is a PvP option that mitigates incoming Ultimate damage and recovers Rage on an Ultimate hit. [[e:血咒束腰]] boosts damage below half HP and is worth testing with [[g:不死鸟耳坠]] if the build reliably fights at low HP.",
+            "Relic for DPS. [[e:血手]] boosts damage against targets above half health. [[e:始祖之血]] is an alternative for normal-attack damage. [[e:精灵飞羽]] and [[e:神射手奖章]] add bounce and pierce respectively. Use those only when the unit’s attack pattern benefits, as with some Juliette builds.",
+            "Relic for survival or healing. [[e:盾形徽章]] reduces physical damage taken above half HP. [[e:圣徒护符]] increases healing given."
+          ],
+          "screenshots": [
+            { "file": "waistband-of-phantoms.webp", "community": true, "title": "Waistband of Phantoms", "alt": "Waistband of Phantoms tooltip showing damage reduction and Rage recovery when hit by an Ultimate", "width": 314, "height": 384, "notes": ["A defensive belt donor for PvP."] },
+            { "file": "cord-of-sanguine-curse.webp", "community": true, "title": "Cord of Sanguine Curse", "alt": "Cord of Sanguine Curse tooltip showing increased damage below half HP", "width": 289, "height": 384, "notes": ["A belt donor for a unit built to fight at low HP."] },
+            { "file": "manus-sanguinis.webp", "community": true, "title": "Manus Sanguinis", "alt": "Manus Sanguinis tooltip showing bonus damage against enemies above half health", "width": 325, "height": 384, "notes": ["The general DPS relic donor from the community examples."] },
+            { "file": "badge-of-the-bulwark.webp", "community": true, "title": "Badge of the Bulwark", "alt": "Badge of the Bulwark tooltip showing physical damage reduction above half HP", "width": 304, "height": 384, "notes": ["A relic donor for tanks facing physical damage."] },
+            { "file": "talisman-of-the-apostle.webp", "community": true, "title": "Talisman of the Apostle", "alt": "Talisman of the Apostle tooltip showing increased healing given", "width": 330, "height": 384, "notes": ["A relic donor for dedicated healers."] }
+          ]
+        },
+        {
+          "title": "Choose late-game bases",
+          "showIcons": true,
+          "items": [
+            "Otherrealm weapons. Compare [[g:血隐长刃]] for general use, [[g:混沌利刃]] as an alternative and [[g:嗜血金钢]] for physical penetration. On an Archaic weapon, the contributor looked for four All Attributes rolls and kept Crit Damage or Attack Speed when the unit benefited.",
+            "PvP armor, belt and boots. Start with [[g:法球咒铠]], [[g:圣职驱魔]] and [[g:宗室礼靴]] as options. BWIKI documents the armor and belt as a dispel setup. Choose native skills, affixes or set pieces that fit the matchup. Max HP and Skill Dodge on trousers are useful defensive rolls to compare.",
+            "Helmets. [[g:祭仪羽冠]] provides 15% cooldown reduction. Check [[g:神圣守护]] if revival matters, [[g:夜幕暗盔]] for an Assassin, [[g:银槲之护]] for Freeze immunity or [[g:暗咒蚀冠]] for a counterattack build that takes advantage of existing debuffs.",
+            "Support relic and cards. Compare [[g:辅助之愿]] for a support that can benefit from counting toward the Striker Front, Jade Pendant Card for Physical Resistance, and [[g:千印结牌]] for an offensive build when its rolls fit."
+          ],
+          "screenshots": [
+            { "file": "jade-pendant-card.webp", "community": true, "title": "Jade Pendant Card", "alt": "Jade Pendant Card tooltip showing Physical Resistance among its exclusive affixes", "width": 189, "height": 384, "notes": ["A defensive Otherrealm card option."] }
+          ]
+        },
+        {
+          "title": "Finish the build around the unit’s role",
+          "showIcons": true,
+          "items": [
+            "For a support or tank that needs Rage recovery, try two Soul Stealer pieces such as [[g:穿魂夺魄秘盾]] and [[g:穿魂夺魄秘徽]]. The contributor also uses [[s:金乌]] for Healing Given Boost in a setup that heals through Barricade.",
+            "For a combat-skill support, compare a 15% cooldown helmet, 15% cooldown boots such as a fused [[g:智者足具]], and the 10% trousers effect from [[e:元素大师之裤]]. [[g:炎铸胫甲]] combines Fire conversion with a cooldown effect in the example build. Higher cooldown targets depend on the rest of the loadout and are useful when frequent casts maintain control or vulnerability.",
+            "For a heavily stacked damage-reduction build, compare Final Bastion in the enchantment reference below. It raises the cap on Final Damage Reduction, with different arena and PvE caps, and cuts final healing received by 35%."
           ]
         }
       ]
@@ -415,6 +500,22 @@
       "revid": 7009,
       "date": "2025-07-23"
     },
+    "萃取石图鉴": {
+      "label": "Extraction Stone catalog by equipment slot",
+      "revid": 9356,
+      "date": "2026-11-29"
+    },
+    "技能石图鉴": {
+      "label": "Skillstone catalog for off-hands, emblems, handguards and boots",
+      "revid": 9357,
+      "date": "2026-11-29"
+    },
+    "混沌利刃": {
+      "label": "Chaos Blade and its suggested embedded skills",
+      "author": "ikmju",
+      "revid": 9212,
+      "date": "2026-09-29"
+    },
     "每月资源": {
       "label": "Monthly resources",
       "revid": 5542,
@@ -563,8 +664,8 @@
     },
     "附魔": {
       "label": "Enchantments",
-      "revid": 9276,
-      "date": "2026-11-14"
+      "revid": 9358,
+      "date": "2026-11-29"
     },
     "宝物": {
       "label": "Treasures",
@@ -577,6 +678,11 @@
       "date": "2026-07-13"
     }
   },
+  "extractionNames": {
+    "圣徒护符": "Talisman of the Apostle",
+    "盾形徽章": "Badge of the Bulwark",
+    "邪徒": "Waistband of Phantoms"
+  },
   "keep": [
     {
       "name": "决斗大师的帽子",
@@ -585,11 +691,13 @@
     {
       "name": "极限法帽",
       "slot": "头盔",
+      "link": "extraction",
       "fuse": 3
     },
     {
       "name": "蛮族面具",
       "slot": "头盔",
+      "link": "extraction",
       "fuse": 3
     },
     {
@@ -655,6 +763,7 @@
     {
       "name": "屠灭",
       "slot": "武器",
+      "link": "extraction",
       "fuse": 3
     },
     {
@@ -690,6 +799,7 @@
     {
       "name": "血手",
       "slot": "圣物",
+      "link": "extraction",
       "fuse": 3
     },
     {
@@ -729,7 +839,40 @@
     {
       "name": "祭礼手套",
       "slot": "护手"
-    }
+    },
+    { "name": "重装头盔", "slot": "头盔", "link": "extraction" },
+    { "name": "嗜血长袍", "slot": "衣服", "link": "extraction" },
+    { "name": "蔚蓝吊坠", "slot": "项链", "link": "extraction" },
+    { "name": "赌徒吊坠", "slot": "项链", "link": "extraction" },
+    { "name": "皎月之戒", "slot": "戒指", "link": "extraction" },
+    { "name": "阳炎之指", "slot": "戒指", "link": "extraction" },
+    { "name": "许诺之戒", "slot": "戒指", "link": "extraction" },
+    { "name": "狂猎之腰", "slot": "腰带", "link": "extraction" },
+    { "name": "邪徒", "slot": "腰带", "link": "extraction" },
+    { "name": "血咒束腰", "slot": "腰带", "link": "extraction" },
+    { "name": "神射手奖章", "slot": "圣物", "link": "extraction" },
+    { "name": "盾形徽章", "slot": "圣物", "link": "extraction" },
+    { "name": "圣徒护符", "slot": "圣物", "link": "extraction" },
+    { "name": "法球咒铠", "slot": "衣服" },
+    { "name": "圣职驱魔", "slot": "腰带" },
+    { "name": "宗室礼靴", "slot": "鞋子" },
+    { "name": "血隐长刃", "slot": "武器" },
+    { "name": "混沌利刃", "slot": "武器" },
+    { "name": "嗜血金钢", "slot": "武器" },
+    { "name": "祭仪羽冠", "slot": "头盔" },
+    { "name": "神圣守护", "slot": "头盔" },
+    { "name": "夜幕暗盔", "slot": "头盔" },
+    { "name": "银槲之护", "slot": "头盔" },
+    { "name": "暗咒蚀冠", "slot": "头盔" },
+    { "name": "辅助之愿", "slot": "圣物" },
+    { "name": "Jade Pendant Card", "slot": "卡牌", "link": "catalog" },
+    { "name": "千印结牌", "slot": "卡牌" },
+    { "name": "不死鸟耳坠", "slot": "耳坠" },
+    { "name": "穿魂夺魄秘盾", "slot": "副手" },
+    { "name": "穿魂夺魄秘徽", "slot": "徽章" },
+    { "name": "炎铸胫甲", "slot": "裤子" },
+    { "name": "蔷薇之心", "slot": "戒指" },
+    { "name": "夺魂之戒", "slot": "戒指" }
   ],
   "deepMist": [
     {

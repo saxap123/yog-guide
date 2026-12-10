@@ -255,10 +255,12 @@ Edit `translate/manual/guides.json` to update the Guides section. The source lis
 reviewed revision, and revision date for each article. These are English adaptations, with links back
 to BWIKI under the data license. The keep list and Deep Mist floor bands are structured in the same file.
 
-Use `[[t:中文]]` for a glossary term, `[[g:名称]]` for gear, `[[c:名称]]` for a character, and
-`[[f:名称]]` for a Front. The web data step resolves them from `data/glossary.json`, `data/names.json`,
+Use `[[t:中文]]` for a glossary term, `[[g:名称]]` for gear, `[[c:名称]]` for a character,
+`[[s:名称]]` for a Black Stone, `[[f:名称]]` for a Front and `[[a:guide-id]]` for another guide.
+The web data step resolves game terms from `data/glossary.json`, `data/names.json`,
 and the English catalog. Use the Chinese wiki title as the key so links and labels follow the catalog.
 If an item has no English entry, its original Chinese name links to the wiki.
+`[[e:名称]]` works like `[[g:名称]]` and falls back to the cited Extraction Stone catalog entry.
 
 Guide sections can list `screenshots` with the image filename, dimensions, wiki file name (`wikiFile`),
 the wiki article it comes from (`wikiPage`, a key of `wiki` with its revision), alt text, and translated
@@ -270,6 +272,10 @@ them from `web/public/guide-images/<guide-id>/` (git-ignored). If the wiki canno
 still passes and the figure shows its caption, the credit and the wiki links without the image;
 `IMAGES=none` skips them. Every figure credits its article and author (新手起号 by 夜月, revision 8271)
 and links to the original file.
+
+Community screenshots use `community: true` in place of `wikiFile` and `wikiPage`. Place their WebP
+files in `data/raw/guides/images/<guide-id>/` to include them in an image build. The Extraction guide
+credits oxskull for these screenshots and includes the item details in text for builds without the cache.
 
 Run `python scraper/fetch.py --guides-only` to fetch the listed sources with the existing batched
 MediaWiki client. The command caches wikitext and revisions in `data/raw/guides/` and reports revisions
