@@ -124,7 +124,11 @@ export function initTooltip() {
     owner = null;
     tip.hidden = true;
   };
-  const find = (e: Event) => (e.target as HTMLElement | null)?.closest?.("[data-tip]") as HTMLElement | null;
+  const find = (e: Event) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest?.('a[aria-describedby~="item-preview"]')) return null;
+    return target?.closest?.<HTMLElement>("[data-tip]") ?? null;
+  };
   document.addEventListener("mouseover", (e) => {
     const el = find(e);
     if (el) show(el);

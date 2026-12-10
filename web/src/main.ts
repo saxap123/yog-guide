@@ -1,4 +1,5 @@
 import "./style.css";
+import { initItemPreview } from "./item-preview.ts";
 import { badgeOf, initTooltip } from "./ui.ts";
 import { renderCard } from "./views/card.ts";
 import { renderGuides } from "./views/guides.ts";
@@ -43,6 +44,7 @@ document.getElementById("legend")!.innerHTML = `
     <li><span class="nodata">No data yet</span> empty on the wiki or no English yet</li>
   </ul>`;
 
+initItemPreview();
 initTooltip();
 window.addEventListener("hashchange", route);
 route();

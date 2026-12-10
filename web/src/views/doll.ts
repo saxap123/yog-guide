@@ -180,7 +180,7 @@ export function initDoll(root: HTMLElement, c: Rec) {
     if (!P.contains(t) && !owner.contains(t)) close();
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && owner) {
+    if (e.key === "Escape" && !e.defaultPrevented && owner) {
       const o = owner;
       close();
       o.focus();
