@@ -346,6 +346,10 @@ td:last-child { width: 1%; white-space: nowrap; }
 .guide-screenshot figcaption { padding: 0.8rem 1rem; }
 .guide-screenshot h3 { margin: 0; }
 .guide-screenshot ul { margin-bottom: 0.6rem; }
+.guide-screenshot-community { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.guide-screenshot-community .guide-screenshot-image { flex: 0 1 11rem; }
+.guide-screenshot-community img { border-radius: var(--radius); }
+.guide-screenshot-community figcaption { flex: 1 1 14rem; }
 .guide-reference .filters { align-items: center; }
 .guide-checkbox { display: inline-flex; align-items: center; gap: 0.4em; }
 .guide-checkbox input { flex: none; min-width: 0; accent-color: var(--accent); }
