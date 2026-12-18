@@ -265,7 +265,7 @@
       "references": [
         { "label": "Official Equipment Extraction patch notes", "href": "https://store.steampowered.com/news/app/1097430/view/3905246507016700634" }
       ],
-      "communityCredit": "Build recommendations and item screenshots supplied by oxskull on Discord.",
+      "communityCredit": "Build recommendations supplied by oxskull on Discord.",
       "sections": [
         {
           "title": "How to extract and embed a skill",
@@ -281,12 +281,8 @@
           "showIcons": true,
           "items": [
             "Weapon. Start with [[e:屠灭]] when the unit lands regular attacks. Its hits slow the target and speed up the wearer, stacking up to five times, and it deals more damage to enemies below half health. BWIKI lists it for [[g:混沌利刃]] and also lists [[e:狂热征伐]] for builds that actively dispel debuffs.",
-            "Armor. [[e:聚能之铠]] restores Rage as you deal damage, making it a flexible pick for units that benefit from more frequent ultimates. For an attack-speed Assassin, the contributor suggested a Dracula-style armor. BWIKI’s [[e:嗜血长袍]] is an attack-speed and Life Steal alternative with a substantial damage-taken penalty. Check the exact donor and roll in game.",
+            "Armor. [[e:聚能之铠]] restores Rage as you deal damage, making it a flexible pick for units that benefit from more frequent ultimates. For an attack-speed Assassin, the contributor suggested [[e:嗜血长袍]]. It adds attack speed and Life Steal at the cost of a substantial damage-taken penalty. Check the exact donor and roll in game.",
             "Helmet. [[e:极限法帽]] boosts damage at the cost of natural Rage recovery. For PvP, [[e:重装头盔]] improves an existing Barricade and extends it by one second. [[e:蛮族面具]] gives temporary invulnerability on a fatal hit when the wearer is the last ally alive."
-          ],
-          "screenshots": [
-            { "file": "euthanos.webp", "community": true, "title": "Euthanos", "alt": "Euthanos tooltip showing the stacking attack-speed effect and bonus damage below half health", "width": 267, "height": 384, "notes": ["Weapon donor for builds that land regular attacks."] },
-            { "file": "hide-barbarian-headguard.webp", "community": true, "title": "Hide Barbarian Headguard", "alt": "Hide Barbarian Headguard tooltip showing the last-survivor invulnerability condition", "width": 273, "height": 384, "notes": ["Last-survivor helmet effect. Use Azure Pendant if the goal is to gain Barricade."] }
           ]
         },
         {
@@ -294,8 +290,8 @@
           "showIcons": true,
           "items": [
             "Trousers. [[e:元素大师之裤]] boosts Fire, Frost and Lightning damage and reduces skill cooldowns. [[e:戏谑者裤腿]] is the usual physical DPS suggestion when the wearer can stay at full HP, where it boosts damage and healing received.",
-            "Necklace. [[e:咒石项链]] gives Glass Cannon to a DPS that lacks it, increasing both damage dealt and damage taken. [[e:蔚蓝吊坠]] supplies Barricade to a support that lacks it. A Guardian with Barricade can consider [[e:赌徒吊坠]] for Regroup, a self-heal when critically hit. BWIKI lists duplicate copies of the corresponding character skill as non-stacking.",
-            "Ring. [[e:猩红秘戒]] gives up to 12% Skill Crit and disables Life Steal healing. [[e:皎月之戒]] stuns after repeated normal hits and suits fast attackers. [[e:阳炎之指]] supplies Ignition for a Fire team. [[e:许诺之戒]] increases the chance to revive and restores full HP when revival triggers."
+            "Necklace. [[e:咒石项链]] gives [[t:玻璃大炮]] to a DPS that lacks it, increasing both damage dealt and damage taken. [[e:蔚蓝吊坠]] supplies Barricade to a support that lacks it. A Guardian with Barricade can consider [[e:赌徒吊坠]] for [[t:重整旗鼓]], a self-heal when critically hit. BWIKI lists duplicate copies of the corresponding character skill as non-stacking.",
+            "Ring. [[e:猩红秘戒]] gives up to 12% Skill Crit and disables Life Steal healing. [[e:皎月之戒]] stuns after repeated normal hits and suits fast attackers. [[e:阳炎之指]] supplies [[t:点燃]] for a Fire team. [[e:许诺之戒]] increases the chance to revive and restores full HP when revival triggers."
           ]
         },
         {
@@ -305,13 +301,6 @@
             "Belt. [[e:狂猎之腰]] gives Physical damage, Accuracy and Spell Damage Reduction. [[e:邪徒]] is a PvP option that mitigates incoming Ultimate damage and recovers Rage on an Ultimate hit. [[e:血咒束腰]] boosts damage below half HP and is worth testing with [[g:不死鸟耳坠]] if the build reliably fights at low HP.",
             "Relic for DPS. [[e:血手]] boosts damage against targets above half health. [[e:始祖之血]] is an alternative for normal-attack damage. [[e:精灵飞羽]] and [[e:神射手奖章]] add bounce and pierce respectively. Use those only when the unit’s attack pattern benefits, as with some Juliette builds.",
             "Relic for survival or healing. [[e:盾形徽章]] reduces physical damage taken above half HP. [[e:圣徒护符]] increases healing given."
-          ],
-          "screenshots": [
-            { "file": "waistband-of-phantoms.webp", "community": true, "title": "Waistband of Phantoms", "alt": "Waistband of Phantoms tooltip showing damage reduction and Rage recovery when hit by an Ultimate", "width": 314, "height": 384, "notes": ["A defensive belt donor for PvP."] },
-            { "file": "cord-of-sanguine-curse.webp", "community": true, "title": "Cord of Sanguine Curse", "alt": "Cord of Sanguine Curse tooltip showing increased damage below half HP", "width": 289, "height": 384, "notes": ["A belt donor for a unit built to fight at low HP."] },
-            { "file": "manus-sanguinis.webp", "community": true, "title": "Manus Sanguinis", "alt": "Manus Sanguinis tooltip showing bonus damage against enemies above half health", "width": 325, "height": 384, "notes": ["The general DPS relic donor from the community examples."] },
-            { "file": "badge-of-the-bulwark.webp", "community": true, "title": "Badge of the Bulwark", "alt": "Badge of the Bulwark tooltip showing physical damage reduction above half HP", "width": 304, "height": 384, "notes": ["A relic donor for tanks facing physical damage."] },
-            { "file": "talisman-of-the-apostle.webp", "community": true, "title": "Talisman of the Apostle", "alt": "Talisman of the Apostle tooltip showing increased healing given", "width": 330, "height": 384, "notes": ["A relic donor for dedicated healers."] }
           ]
         },
         {
@@ -322,18 +311,15 @@
             "PvP armor, belt and boots. Start with [[g:法球咒铠]], [[g:圣职驱魔]] and [[g:宗室礼靴]] as options. BWIKI documents the armor and belt as a dispel setup. Choose native skills, affixes or set pieces that fit the matchup. Max HP and Skill Dodge on trousers are useful defensive rolls to compare.",
             "Helmets. [[g:祭仪羽冠]] provides 15% cooldown reduction. Check [[g:神圣守护]] if revival matters, [[g:夜幕暗盔]] for an Assassin, [[g:银槲之护]] for Freeze immunity or [[g:暗咒蚀冠]] for a counterattack build that takes advantage of existing debuffs.",
             "Support relic and cards. Compare [[g:辅助之愿]] for a support that can benefit from counting toward the Striker Front, Jade Pendant Card for Physical Resistance, and [[g:千印结牌]] for an offensive build when its rolls fit."
-          ],
-          "screenshots": [
-            { "file": "jade-pendant-card.webp", "community": true, "title": "Jade Pendant Card", "alt": "Jade Pendant Card tooltip showing Physical Resistance among its exclusive affixes", "width": 189, "height": 384, "notes": ["A defensive Otherrealm card option."] }
           ]
         },
         {
           "title": "Finish the build around the unit’s role",
           "showIcons": true,
           "items": [
-            "For a support or tank that needs Rage recovery, try two Soul Stealer pieces such as [[g:穿魂夺魄秘盾]] and [[g:穿魂夺魄秘徽]]. The contributor also uses [[s:金乌]] for Healing Given Boost in a setup that heals through Barricade.",
+            "For a support or tank that needs Rage recovery, try two [[t:穿魂夺魄]] pieces such as [[g:穿魂夺魄秘盾]] and [[g:穿魂夺魄秘徽]]. The contributor also uses [[s:金乌]] for Healing Given Boost in a setup that heals through Barricade.",
             "For a combat-skill support, compare a 15% cooldown helmet, 15% cooldown boots such as a fused [[g:智者足具]], and the 10% trousers effect from [[e:元素大师之裤]]. [[g:炎铸胫甲]] combines Fire conversion with a cooldown effect in the example build. Higher cooldown targets depend on the rest of the loadout and are useful when frequent casts maintain control or vulnerability.",
-            "For a heavily stacked damage-reduction build, compare Final Bastion in the enchantment reference below. It raises the cap on Final Damage Reduction, with different arena and PvE caps, and cuts final healing received by 35%."
+            "For a heavily stacked damage-reduction build, compare [[t:终焉壁垒]] in the enchantment reference below. It raises the cap on Final Damage Reduction, with different arena and PvE caps, and cuts final healing received by 35%."
           ]
         }
       ]
@@ -678,10 +664,20 @@
       "date": "2026-07-13"
     }
   },
-  "extractionNames": {
-    "圣徒护符": "Talisman of the Apostle",
-    "盾形徽章": "Badge of the Bulwark",
-    "邪徒": "Waistband of Phantoms"
+  "gearNames": {
+    "嗜血长袍": {"en": "Dracula's Carnage", "source": "game_db", "table": "tpl_sc_equipment", "game_id": ["12018", "12042"], "text_id": 3871},
+    "圣徒护符": {"en": "Talisman of the Apostle", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "13006", "text_id": 3930},
+    "皎月之戒": {"en": "Lunar Band", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "2023", "text_id": 54217},
+    "盾形徽章": {"en": "Badge of the Bulwark", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "13009", "text_id": 3933},
+    "神射手奖章": {"en": "Medal of Artemis", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "13004", "text_id": 3928},
+    "邪徒": {"en": "Waistband of Phantoms", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1021", "text_id": 53822},
+    "重装头盔": {"en": "Knightly Greathelm", "source": "game_db", "table": "tpl_sc_equipment", "game_id": ["11011", "11027"], "text_id": 3821},
+    "金珩玉牌": {"en": "Jade Pendant Card", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "95017", "text_id": 82508},
+    "恶魔大盾": {"en": "Demonbane", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "5017", "text_id": 8347},
+    "白骨护手": {"en": "Silver Grips of Hell", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "3005", "text_id": 4060},
+    "破阵大盾": {"en": "Shieldbreaker's Charge", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "5016", "text_id": 8346},
+    "荆棘束带": {"en": "Thorned Belt", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1015", "text_id": 4031},
+    "蛇绕腰带": {"en": "Serpentine Sash", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1013", "text_id": 4029}
   },
   "keep": [
     {
@@ -865,7 +861,7 @@
     { "name": "银槲之护", "slot": "头盔" },
     { "name": "暗咒蚀冠", "slot": "头盔" },
     { "name": "辅助之愿", "slot": "圣物" },
-    { "name": "Jade Pendant Card", "slot": "卡牌", "link": "catalog" },
+    { "name": "金珩玉牌", "slot": "卡牌", "link": "catalog" },
     { "name": "千印结牌", "slot": "卡牌" },
     { "name": "不死鸟耳坠", "slot": "耳坠" },
     { "name": "穿魂夺魄秘盾", "slot": "副手" },

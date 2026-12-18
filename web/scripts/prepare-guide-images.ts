@@ -5,7 +5,6 @@
  *   MediaWiki API prop=imageinfo -> original file (sha1 checked) -> WebP, same size
  *   cache:  data/raw/guides/images/<guide>/<file> + index.json (git-ignored; a rebuild does not hit the wiki)
  *   output: web/public/guide-images/<guide>/<file> (git-ignored, rebuilt from the cache on every build)
- *   Community screenshots can be placed in the same cache for copying without a network request.
  *
  * The wiki cannot be reached -> a warning, and the guide shows the caption, the credit and the wiki link
  * without the image. IMAGES=none -> no screenshots at all.
@@ -26,7 +25,7 @@ const OUT = path.join(WEB, "public", "guide-images");
 const TIMEOUT_MS = 30_000;
 const mode = (process.env.IMAGES ?? "icons").toLowerCase();
 
-interface Shot { guide: string; file: string; wikiFile?: string; width: number; height: number }
+interface Shot { guide: string; file: string; wikiFile: string; width: number; height: number }
 
 const guides: J = JSON.parse(fs.readFileSync(path.join(ROOT, "translate", "manual", "guides.json"), "utf8"));
 const shots: Shot[] = guides.guides.flatMap((g: J) => g.sections.flatMap((s: J) =>
@@ -62,13 +61,12 @@ async function imageInfo(files: string[]): Promise<Map<string, J>> {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 if (mode === "none") {
-  console.log("guide screenshots: none (IMAGES=none)");
+  console.log(`guide screenshots: none (IMAGES=none), ${shots.length} shown as captions with wiki links`);
   process.exit(0);
 }
 
 const index: Record<string, J> = fs.existsSync(INDEX) ? JSON.parse(fs.readFileSync(INDEX, "utf8")) : {};
-const todo = shots.filter((s): s is Shot & { wikiFile: string } => Boolean(s.wikiFile) && !fs.existsSync(cached(s)));
-const alreadyCached = shots.filter((s) => fs.existsSync(cached(s))).length;
+const todo = shots.filter((s) => !fs.existsSync(cached(s)));
 const failed: string[] = [];
 if (todo.length) {
   let info = new Map<string, J>();
@@ -113,6 +111,6 @@ for (const s of shots) {
   copied++;
 }
 console.log(
-  `guide screenshots: ${copied}/${shots.length} (downloaded ${todo.length - failed.length}, cached ${alreadyCached})` +
+  `guide screenshots: ${copied}/${shots.length} (downloaded ${todo.length - failed.length}, cached ${shots.length - todo.length})` +
     (failed.length ? ` — not available, shown without the image: ${failed.join(", ")}` : ""),
 );

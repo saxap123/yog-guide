@@ -5,7 +5,7 @@
   "game_snapshot": "2026-09-22",
   "generated_by": "translate/build_glossary.py",
   "counts": {
-   "game_db": 241,
+   "game_db": 245,
    "translated": 66,
    "missing": 6
   }
@@ -2068,6 +2068,13 @@
    "category": "resource",
    "count": 1
   },
+  "玻璃大炮": {
+   "en": "Glass Cannon",
+   "source": "game_db",
+   "text_id": 2244,
+   "category": "in_text",
+   "count": 1
+  },
   "皮肤礼包": {
    "en": "Skin pack",
    "source": "translated",
@@ -2085,6 +2092,13 @@
    "source": "game_db",
    "text_id": 83458,
    "category": "stat",
+   "count": 1
+  },
+  "穿魂夺魄": {
+   "en": "Soul Stealer",
+   "source": "game_db",
+   "text_id": 76384,
+   "category": "in_text",
    "count": 1
   },
   "第4章区域8 3选1": {
@@ -2106,6 +2120,13 @@
    "en": "Elvenor's Blessing",
    "source": "game_db",
    "text_id": 55098,
+   "category": "in_text",
+   "count": 1
+  },
+  "终焉壁垒": {
+   "en": "Final Bastion",
+   "source": "game_db",
+   "text_id": 79859,
    "category": "in_text",
    "count": 1
   },
@@ -2148,6 +2169,13 @@
    "source": "translated",
    "note": "game: 造成冰冻时间增加 Extend Freeze Inflicted",
    "category": "stat",
+   "count": 1
+  },
+  "重整旗鼓": {
+   "en": "Regroup",
+   "source": "game_db",
+   "text_id": 2238,
+   "category": "in_text",
    "count": 1
   },
   "野兽人": {

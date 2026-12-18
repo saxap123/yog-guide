@@ -38,7 +38,7 @@ function articleList(): string {
     </div>`;
 }
 
-function screenshot({ title, alt, width, height, src, source, credit, community, notes }: GuideScreenshot): string {
+function screenshot({ title, alt, width, height, src, source, credit, notes }: GuideScreenshot): string {
   // src is missing when the image could not be downloaded at build time: caption, credit and links stay
   const image = src
     ? `<a class="guide-screenshot-image" href="${esc(src)}" target="_blank" rel="noopener"
@@ -47,14 +47,14 @@ function screenshot({ title, alt, width, height, src, source, credit, community,
       </a>`
     : "";
   return `
-    <figure class="guide-screenshot${src ? "" : " no-image"}${community ? " guide-screenshot-community" : ""}">
+    <figure class="guide-screenshot${src ? "" : " no-image"}">
       ${image}
       <figcaption>
         <h3>${esc(title)}</h3>
         <ul>${notes.map((note) => `<li>${note.map((part) => name(part)).join("")}</li>`).join("")}</ul>
-        ${credit && source ? `<p class="small muted guide-credit">Screenshot from
+        <p class="small muted guide-credit">Screenshot from
           <a class="ext" href="${esc(credit.href)}" target="_blank" rel="noopener"><span lang="zh">${esc(credit.page)}</span></a>${credit.author ? ` by <span lang="zh">${esc(credit.author)}</span>` : ""} ·
-          <a class="ext" href="${esc(source)}" target="_blank" rel="noopener">Wiki image source</a></p>` : ""}
+          <a class="ext" href="${esc(source)}" target="_blank" rel="noopener">Wiki image source</a></p>
       </figcaption>
     </figure>`;
 }

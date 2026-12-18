@@ -16,10 +16,16 @@ interface CatalogEntry {
   name_zh?: string;
 }
 
-type ScreenshotSource = Omit<GuideScreenshot, "src" | "source" | "credit" | "notes" | "community"> & {
+interface ScreenshotSource extends Omit<GuideScreenshot, "src" | "source" | "credit" | "notes"> {
   file: string;
+  wikiFile: string;
+  wikiPage: string;
   notes: string[];
-} & ({ wikiFile: string; wikiPage: string } | { community: true });
+}
+
+/** keep-list / token link target when the item has no English catalog entry:
+ *  "extraction" = its row in the cited Extraction Stone catalog, "catalog" = no link (no wiki page) */
+type LinkMode = "extraction" | "catalog";
 
 interface GuideSource {
   guides: (Omit<GuideArticle, "sections" | "sources"> & {
@@ -27,8 +33,10 @@ interface GuideSource {
     sources: string[];
   })[];
   wiki: Record<string, Omit<GuideArticle["sources"][number], "title">>;
-  keep: { name: string; slot: string; fuse?: number; link?: "extraction" | "catalog" }[];
-  extractionNames: Record<string, string>;
+  keep: { name: string; slot: string; fuse?: number; link?: LinkMode }[];
+  /** gear that data/names.json does not cover: English from the game files (checked by the tests), or
+   *  an unofficial name with its note */
+  gearNames: Record<string, NameEntry>;
   deepMist: { floors: string; stones: string[] }[];
 }
 
@@ -53,11 +61,12 @@ export function prepareGuides(
   };
   const wikiUrl = (title: string) => "https://wiki.biligame.com/bookofyog/" + encodeURIComponent(title);
 
-  function named(kind: NamedKind, title: string, showIcon = false, link?: "extraction" | "catalog"): GuideName {
-    const entry = names[kind][title];
-    const en = entry?.en ?? (link === "extraction" ? source.extractionNames[title] : undefined);
+  function named(kind: NamedKind, title: string, showIcon = false, link?: LinkMode): GuideName {
+    const listed = names[kind][title];
+    const entry = listed?.en ? listed : (kind === "gear" ? source.gearNames[title] : undefined) ?? listed;
+    const en = entry?.en ?? undefined;
     const exact = catalog[kind].filter((row) => row.name_zh === title);
-    const byName = exact.length === 0 ? catalog[kind].filter((row) => row.name === (en ?? title)) : [];
+    const byName = en && exact.length === 0 ? catalog[kind].filter((row) => row.name === en) : [];
     const matches = exact.length ? exact : byName;
     const match = matches.length === 1 ? matches[0] : undefined;
     const id = match?.id;
@@ -67,7 +76,7 @@ export function prepareGuides(
       : link === "catalog" ? undefined : wikiUrl(title);
     return {
       text: english ?? title,
-      zh: link === "catalog" && !match ? undefined : title,
+      zh: title,
       href: id ? `#/${routes[kind]}/${encodeURIComponent(id)}` : fallback,
       icon: showIcon && id && kind !== "factions" ? { kind, id } : undefined,
       unofficial: entry?.unofficial && english === entry.en ? { note: entry.note ?? "", kind: entry.source ?? "" } : undefined,
@@ -106,20 +115,19 @@ export function prepareGuides(
       sections: guide.sections.map(({ title, items, showIcons, screenshots }) => ({
         title,
         items: items.map((item) => paragraph(item, showIcons)),
-        screenshots: screenshots?.flatMap<GuideScreenshot>((shot) => {
-          const src = `guide-images/${guide.id}/${shot.file}`;
-          const available = fs.existsSync(path.join(root, "web/public", src));
-          const { title, alt, width, height } = shot;
-          const image = { title, alt, width, height, notes: shot.notes.map((note) => paragraph(note)) };
-          if ("community" in shot) return available ? [{ ...image, src, community: true }] : [];
-          const page = source.wiki[shot.wikiPage];
-          if (!page?.revid) throw new Error(`Missing wiki revision for screenshot source: ${shot.wikiPage}`);
-          return [{
+        screenshots: screenshots?.map(({ file, wikiFile, wikiPage, notes, ...image }) => {
+          // downloaded from the wiki by scripts/prepare-guide-images.ts; without it the figure keeps its
+          // caption, credit and wiki link
+          const src = `guide-images/${guide.id}/${file}`;
+          const page = source.wiki[wikiPage];
+          if (!page?.revid) throw new Error(`Missing wiki revision for screenshot source: ${wikiPage}`);
+          return {
             ...image,
-            src: available ? src : undefined,
-            source: `${wikiUrl("文件")}:${encodeURIComponent(shot.wikiFile)}`,
-            credit: { page: shot.wikiPage, author: page.author, href: `${wikiUrl("index.php")}?oldid=${page.revid}` },
-          }];
+            src: fs.existsSync(path.join(root, "web/public", src)) ? src : undefined,
+            source: `${wikiUrl("文件")}:${encodeURIComponent(wikiFile)}`,
+            credit: { page: wikiPage, author: page.author, href: `${wikiUrl("index.php")}?oldid=${page.revid}` },
+            notes: notes.map((note) => paragraph(note)),
+          };
         }),
       })),
       sources: guide.sources.map((title) => {

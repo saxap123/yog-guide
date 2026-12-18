@@ -15,10 +15,9 @@ export interface GuideScreenshot {
   /** served image; missing when the wiki could not be reached at build time or IMAGES=none */
   src?: string;
   /** the wiki file page of the original image */
-  source?: string;
+  source: string;
   /** the wiki article the screenshot comes from, at the cited revision */
-  credit?: { page: string; author?: string; href: string };
-  community?: boolean;
+  credit: { page: string; author?: string; href: string };
   notes: GuideName[][];
 }
 

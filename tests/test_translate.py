@@ -4,7 +4,8 @@ strings with their sources, game files stay out of git.
     python translate/build_names.py && python translate/build_glossary.py && python translate/build_en.py
     python -m unittest discover -s tests -v
 
-These tests read only data/zh, data/en, data/names.json and data/glossary.json (no game files).
+These tests read only data/zh, data/en, data/names.json, data/glossary.json and the guide terms in
+translate/manual/guides.json (no game files).
 """
 import glob
 import json
@@ -145,8 +146,12 @@ class TestNamesGlossary(unittest.TestCase):
         self.assertEqual(NAMES["characters"]["璨然银龙"]["game_name"], "燦然银龙")
 
     def test_glossary_used_and_sourced(self):
+        # build_glossary.py also keeps the terms only the guides use ([[t:…]] tokens, keep-list slots)
+        guides = load(os.path.join(ROOT, "translate", "manual", "guides.json"))
+        in_guides = set(re.findall(r"\[\[t:([^\]]+)\]\]", json.dumps(guides, ensure_ascii=False)))
+        in_guides |= {row["slot"] for row in guides["keep"]}
         for zh, e in GLOSS["terms"].items():
-            self.assertIn(zh, self.blob, zh)
+            self.assertTrue(zh in self.blob or zh in in_guides, zh)
             if e.get("en"):
                 self.assertIn(e["source"], ("game_db", "translated"), zh)
             else:

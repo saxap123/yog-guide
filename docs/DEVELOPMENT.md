@@ -261,6 +261,14 @@ The web data step resolves game terms from `data/glossary.json`, `data/names.jso
 and the English catalog. Use the Chinese wiki title as the key so links and labels follow the catalog.
 If an item has no English entry, its original Chinese name links to the wiki.
 `[[e:名称]]` works like `[[g:名称]]` and falls back to the cited Extraction Stone catalog entry.
+Keep-list rows take the same fallbacks through `link`: `"extraction"` (the Extraction Stone catalog
+row) or `"catalog"` (no link, for an item without a wiki page). Keep-list names are Chinese keys too.
+
+Gear that `data/names.json` does not cover gets its English from `gearNames` in the same file. Look the
+Chinese name up in the game files first (`tpl_sc_equipment`, the name's text id) and record `source:
+"game_db"`, `table`, `game_id` and `text_id`; `tests/test_translate.py` checks each entry against the
+game files. A name that is not in the game files is `source: "translated"` with `unofficial: true` and a
+`note`, and the site shows it with the «unofficial name» mark.
 
 Guide sections can list `screenshots` with the image filename, dimensions, wiki file name (`wikiFile`),
 the wiki article it comes from (`wikiPage`, a key of `wiki` with its revision), alt text, and translated
@@ -271,11 +279,8 @@ checks the sha1, converts it to WebP and caches it in `data/raw/guides/images/` 
 them from `web/public/guide-images/<guide-id>/` (git-ignored). If the wiki cannot be reached, the build
 still passes and the figure shows its caption, the credit and the wiki links without the image;
 `IMAGES=none` skips them. Every figure credits its article and author (新手起号 by 夜月, revision 8271)
-and links to the original file.
-
-Community screenshots use `community: true` in place of `wikiFile` and `wikiPage`. Place their WebP
-files in `data/raw/guides/images/<guide-id>/` to include them in an image build. The Extraction guide
-credits oxskull for these screenshots and includes the item details in text for builds without the cache.
+and links to the original file. Screenshots without a wiki file (Discord and other community posts)
+are not used; their content stays in the guide text, and `communityCredit` credits the contributor.
 
 Run `python scraper/fetch.py --guides-only` to fetch the listed sources with the existing batched
 MediaWiki client. The command caches wikitext and revisions in `data/raw/guides/` and reports revisions
