@@ -41,7 +41,7 @@
           "showIcons": true,
           "items": [
             "Chapter 1-6-4 offers [[g:聚能之铠]]. The wiki recommends it as a versatile early armor pick.",
-            "Check [[g:战狂]] at 2-21-4, [[g:邪徒]] at 3-3-4, and [[g:妖精秘手]] at 3-6-4. The wiki lists other ways to obtain these pieces, with a resource cost.",
+            "Check [[e:战狂]] at 2-21-4, [[e:邪徒]] at 3-3-4, and [[g:妖精秘手]] at 3-6-4. The wiki lists other ways to obtain these pieces, with a resource cost.",
             "When the campaign reward offers a choice, pick [[g:夺魂之戒]] at 4-8-4 and [[g:蔷薇之心]] at 4-13-4. They improve Scarlett’s and Alanah’s skills, respectively. Check the contents again on Hard and Blacktide for extra copies. The wiki lists a skin purchase as the alternative if you miss a campaign pick."
           ]
         },
@@ -677,7 +677,8 @@
     "白骨护手": {"en": "Silver Grips of Hell", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "3005", "text_id": 4060},
     "破阵大盾": {"en": "Shieldbreaker's Charge", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "5016", "text_id": 8346},
     "荆棘束带": {"en": "Thorned Belt", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1015", "text_id": 4031},
-    "蛇绕腰带": {"en": "Serpentine Sash", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1013", "text_id": 4029}
+    "蛇绕腰带": {"en": "Serpentine Sash", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1013", "text_id": 4029},
+    "战狂": {"en": "War Machine", "source": "game_db", "table": "tpl_sc_equipment", "game_id": "1018", "text_id": 53819}
   },
   "keep": [
     {
@@ -715,11 +716,13 @@
     },
     {
       "name": "蛇绕腰带",
-      "slot": "腰带"
+      "slot": "腰带",
+      "link": "catalog"
     },
     {
       "name": "荆棘束带",
-      "slot": "腰带"
+      "slot": "腰带",
+      "link": "catalog"
     },
     {
       "name": "龙吟裹腰",
@@ -818,11 +821,13 @@
     },
     {
       "name": "破阵大盾",
-      "slot": "副手"
+      "slot": "副手",
+      "link": "catalog"
     },
     {
       "name": "恶魔大盾",
-      "slot": "副手"
+      "slot": "副手",
+      "link": "catalog"
     },
     {
       "name": "牛皮护手",
@@ -830,7 +835,8 @@
     },
     {
       "name": "白骨护手",
-      "slot": "护手"
+      "slot": "护手",
+      "link": "catalog"
     },
     {
       "name": "祭礼手套",

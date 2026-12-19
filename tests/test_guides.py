@@ -5,7 +5,13 @@
 `gearNames` holds English for gear that data/names.json does not cover. Entries from the game files are
 checked against them (skipped when data/raw/game_db is not unpacked); nothing from the game files is
 copied here, the test reads them at run time.
+
+Wiki links are checked offline: a guide may link a plain wiki page only when that page is in the
+downloaded wiki list (data/raw/manifest.json pages, data/raw/categories members, existing links of the
+rendered pages in data/raw/rendered).
 """
+import copy
+import glob
 import json
 import os
 import re
@@ -40,6 +46,87 @@ def gear_tokens() -> set[str]:
             for text in texts:
                 out |= {name for _, name in TOKEN.findall(text)}
     return out
+
+
+NAMED = re.compile(r"\[\[([cfgse]):([^\]]+)\]\]")
+KINDS = {"c": "characters", "f": "factions", "g": "gear", "e": "gear", "s": "black_stones"}
+EN = os.path.join(ROOT, "data", "en")
+
+
+def downloaded_wiki_titles() -> set[str]:
+    """Downloaded pages (manifest), category members, and the links the downloaded rendered pages
+    (data/raw/rendered, MediaWiki parse) mark as existing."""
+    raw = os.path.join(ROOT, "data", "raw")
+    titles = {p["title"] for p in load(os.path.join(raw, "manifest.json"))["pages"].values()}
+    for p in glob.glob(os.path.join(raw, "categories", "*.json")):
+        titles |= {m["title"] for m in load(p)["members"]}
+    for p in glob.glob(os.path.join(raw, "rendered", "*.json")):
+        titles |= {link["title"] for link in load(p)["response"]["parse"]["links"] if link.get("exists")}
+    return titles
+
+
+def catalogs() -> dict[str, list[tuple[str, str | None, str | None]]]:
+    """(id, English name, Chinese name) per kind, as web/scripts/prepare-data.ts passes them to the guides."""
+    out = {"characters": [(c["id"], c.get("name"), c.get("page_title"))
+                          for c in map(load, sorted(glob.glob(os.path.join(EN, "characters", "*.json"))))]}
+    for kind in ("gear", "factions", "black_stones"):
+        out[kind] = [(it.get("id"), it.get("name"),
+                      (it.get("i18n") or {}).get("name_zh") or it.get("page_title") or it.get("name_zh"))
+                     for it in load(os.path.join(EN, kind + ".json"))["items"]]
+    return out
+
+
+def wiki_page_links(guides: dict, cats: dict) -> list[tuple[str, str]]:
+    """(where, title) of every plain wiki page link the guides produce. Names mirror named() in
+    web/scripts/prepare-guides.ts: a name with exactly one catalog entry links to our catalog,
+    [[e:…]] and keep rows with `link` never link a wiki page, anything else links the wiki page.
+    Interactive sources link their live page (web/src/views/guides.ts); other sources link a revision."""
+    out = [(f"{guide['id']}: source {title}", title) for guide in guides["guides"] for title in guide["sources"]
+           if guides["wiki"][title].get("interactive")]
+
+    def refs():
+        for guide in guides["guides"]:
+            for section in guide["sections"]:
+                texts = list(section["items"]) + [n for s in section.get("screenshots") or [] for n in s["notes"]]
+                for text in texts:
+                    for token, title in NAMED.findall(text):
+                        yield f"{guide['id']}: [[{token}:{title}]]", KINDS[token], title, token == "e"
+        for row in guides["keep"]:
+            yield f"keep: {row['name']}", "gear", row["name"], bool(row.get("link"))
+        for band in guides["deepMist"]:
+            for name in band["stones"]:
+                yield f"deepMist: {name}", "black_stones", name, False
+
+    for where, kind, title, elsewhere in refs():
+        listed = NAMES[kind].get(title) or {}
+        entry = listed if listed.get("en") else (guides["gearNames"].get(title) if kind == "gear" else None) or listed
+        en = entry.get("en")
+        matches = [c for c in cats[kind] if c[2] == title] or ([c for c in cats[kind] if c[1] == en] if en else [])
+        if len(matches) != 1 and not elsewhere:
+            out.append((where, title))
+    return out
+
+
+class TestGuideWikiLinks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.titles = downloaded_wiki_titles()
+        cls.cats = catalogs()
+
+    def test_wiki_links_only_to_downloaded_pages(self):
+        dead = [(where, title) for where, title in wiki_page_links(GUIDES, self.cats) if title not in self.titles]
+        self.assertEqual(dead, [], "guide links to wiki pages that are not in the downloaded wiki list")
+
+    def test_rule_catches_a_page_missing_from_the_list(self):
+        # synthetic names, not game data: an unknown item would link a wiki page that was never downloaded
+        guides = copy.deepcopy(GUIDES)
+        guides["guides"][0]["sections"][0]["items"].append("Try [[g:测试装备甲]] and [[e:测试装备乙]].")
+        guides["keep"] += [{"name": "测试装备丙", "slot": "腰带"}, {"name": "测试装备丁", "slot": "腰带", "link": "catalog"}]
+        guides["wiki"]["测试模拟器"] = {"label": "test", "revid": 1, "date": "2026-01-01", "interactive": True}
+        guides["wiki"]["测试页面"] = {"label": "test", "revid": 2, "date": "2026-01-01"}
+        guides["guides"][0]["sources"] += ["测试模拟器", "测试页面"]
+        dead = {title for _, title in wiki_page_links(guides, self.cats) if title not in self.titles}
+        self.assertEqual(dead, {"测试装备甲", "测试装备丙", "测试模拟器"})
 
 
 class TestGuideNames(unittest.TestCase):

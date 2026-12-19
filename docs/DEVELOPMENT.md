@@ -263,6 +263,10 @@ If an item has no English entry, its original Chinese name links to the wiki.
 `[[e:名称]]` works like `[[g:名称]]` and falls back to the cited Extraction Stone catalog entry.
 Keep-list rows take the same fallbacks through `link`: `"extraction"` (the Extraction Stone catalog
 row) or `"catalog"` (no link, for an item without a wiki page). Keep-list names are Chinese keys too.
+A name without a catalog entry, or an interactive source, may link a wiki page only when the page is in
+the downloaded wiki list (`data/raw/manifest.json` pages, `data/raw/categories/`, links that the rendered
+pages in `data/raw/rendered/` mark as existing); `tests/test_guides.py` checks this offline. Otherwise
+use `[[e:…]]` or a keep-list `link`.
 
 Gear that `data/names.json` does not cover gets its English from `gearNames` in the same file. Look the
 Chinese name up in the game files first (`tpl_sc_equipment`, the name's text id) and record `source:
